@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-emerald-950: #041E17;
+  --color-emerald-900: #062C22;
+  --color-emerald-800: #0A3D2F;
+  --color-emerald-700: #0F523F;
+  --color-emerald-600: #166B53;
+  --color-gold-300: #F7E4B4;
+  --color-gold-400: #F0D28C;
+  --color-gold-500: #E5C170;
+  --color-gold-600: #CFA54E;
+  --color-ivory-50: #FAF9F6;
+  --color-ivory-100: #F4F2EC;
+  --color-ivory-200: #E8E3D8;
+  --color-ink-900: #0F231D;
+  --color-ink-700: #2C413A;
+  --color-ink-500: #556B63;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #F5F3EE;
+  --foreground: #0F231D;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Luxury gold button shine */
+.btn-gold {
+  background: linear-gradient(135deg, #F0D38E 0%, #DFB760 100%);
+  color: #062C22;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -8px rgba(229, 193, 112, 0.55);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #0A3D2F 0%, #05251C 100%);
+  color: #FFFFFF;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-emerald:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -8px rgba(6, 44, 34, 0.45);
+}
+
+/* Subtle animated gold arc flow on Global Network Map */
+@keyframes mapDashFlow {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-map-flow {
+  animation: mapDashFlow 3.2s linear infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F2EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7C1B4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0A3D2F;
 }
