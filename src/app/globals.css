@@ -35,7 +35,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Luxury gold button shine */
@@ -74,6 +74,38 @@ body {
 
 .animate-map-flow {
   animation: mapDashFlow 3.2s linear infinite;
+}
+
+/* Smooth glass card elevation utility */
+.nn-card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .nn-card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px -20px rgba(6, 44, 34, 0.22);
+  }
+}
+
+/* Hide scrollbars for horizontal mobile filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-map-flow {
+    animation: none;
+  }
 }
 
 /* Custom subtle scrollbars */

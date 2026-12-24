@@ -2,7 +2,9 @@ export type SectorSlug =
   | "business-setup"
   | "travel-visa"
   | "ecommerce"
-  | "real-estate";
+  | "real-estate"
+  | "makkah-hospitality"
+  | "construction-interior";
 
 export interface SiteSettings {
   id: string;
@@ -71,7 +73,7 @@ export interface Sector {
   hero_description: string;
   image: string;
   hero_image: string;
-  icon: "briefcase" | "plane" | "shopping-cart" | "building";
+  icon: "briefcase" | "plane" | "shopping-cart" | "building" | "coffee" | "hardhat";
   stats: { value: string; label: string }[];
   highlights: string[];
   offerings: SectorOffering[];

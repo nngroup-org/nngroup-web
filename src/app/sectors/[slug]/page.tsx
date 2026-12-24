@@ -10,6 +10,8 @@ const VALID_SLUGS: SectorSlug[] = [
   "travel-visa",
   "ecommerce",
   "real-estate",
+  "makkah-hospitality",
+  "construction-interior",
 ];
 
 export default async function SectorPage({

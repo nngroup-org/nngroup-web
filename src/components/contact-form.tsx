@@ -89,7 +89,7 @@ export function ContactForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98461 67851"
+            placeholder="+91 99461 83542"
             className="w-full rounded-xl border border-[#DDD7CA] bg-[#FAF9F6] px-4 py-3 text-sm outline-none focus:border-[#062C22] focus:bg-white"
           />
         </div>
@@ -139,6 +139,8 @@ export function ContactForm() {
             "Travel, Visa & Tourism",
             "E-Commerce Solutions",
             "Real Estate & Properties",
+            "Makkah Tea & Pilgrim Hospitality",
+            "Construction & Interior Design",
           ].map((s) => (
             <option key={s} value={s}>
               {s}

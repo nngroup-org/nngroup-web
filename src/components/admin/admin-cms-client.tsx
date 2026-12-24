@@ -168,7 +168,7 @@ export function AdminCMSClient({ initialData }: { initialData: CMSStorePayload }
   const navItems: { id: AdminTab; label: string; icon: React.ElementType; badge?: number }[] = [
     { id: "overview", label: "Dashboard", icon: LayoutDashboard },
     { id: "settings", label: "Hero & Site CMS", icon: Settings },
-    { id: "sectors", label: "4 Core Sectors", icon: Briefcase, badge: cms.sectors.length },
+    { id: "sectors", label: "6 Core Sectors", icon: Briefcase, badge: cms.sectors.length },
     { id: "products", label: "E-Commerce Catalog", icon: ShoppingBag, badge: cms.products.length },
     { id: "travel", label: "Travel & Visas", icon: Plane, badge: cms.travelPackages.length },
     { id: "testimonials", label: "Client Stories", icon: MessageSquareQuote },

@@ -43,7 +43,7 @@ create table if not exists public.site_settings (
   updated_at timestamptz default now()
 );
 
--- 2. SECTORS (4 Main Business Divisions)
+-- 2. SECTORS (6 Main Business Divisions)
 create table if not exists public.sectors (
   id text primary key,
   slug text unique not null,

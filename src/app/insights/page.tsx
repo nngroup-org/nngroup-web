@@ -16,17 +16,17 @@ export default async function InsightsPage() {
     <div className="min-h-screen bg-[#F5F3EE]">
       <Navbar phone={settings.phone} />
 
-      <section className="bg-[#05261D] py-16 text-white lg:py-20">
+      <section className="bg-[#05261D] py-10 text-white sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-[#E5C170] uppercase">
-              <span className="h-[1.5px] w-7 bg-[#E5C170]" />
+            <div className="inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.2em] text-[#E5C170] uppercase sm:text-[11px] sm:tracking-[0.22em]">
+              <span className="h-[1.5px] w-5 bg-[#E5C170] sm:w-7" />
               <span>INSIGHTS &amp; BRIEFINGS</span>
             </div>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              Executive Guides on Business, Visas, Commerce &amp; Trade.
+            <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:mt-4 sm:text-5xl">
+              Executive Guides on Business, Hospitality, Real Estate &amp; Design.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-white/80">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
               Actionable market intelligence published directly by NN Group&apos;s regional
               advisors and managed via our CMS.
             </p>
@@ -34,15 +34,15 @@ export default async function InsightsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-2">
           {insights.map((article) => (
             <Link
               key={article.id}
               href={`/insights/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E6E0D3] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:rounded-[24px]"
             >
-              <div className="relative h-60 w-full overflow-hidden">
+              <div className="relative h-48 w-full overflow-hidden sm:h-60">
                 <Image
                   src={article.image}
                   alt={article.title}

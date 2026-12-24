@@ -18,7 +18,7 @@ export const SEED_SETTINGS: SiteSettings = {
   hero_eyebrow: "GLOBAL BUSINESS SOLUTIONS",
   hero_title: "One Partner for Global Growth",
   hero_subtitle:
-    "End-to-end solutions for business setup, travel, visa, tourism, e-commerce and luxury real estate across the Middle East, India and beyond.",
+    "End-to-end solutions for business setup, travel & visas, e-commerce, luxury real estate, Makkah tea & pilgrim hospitality, and construction & interior design across GCC and India.",
   hero_image:
     "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
   hero_primary_cta: "Explore Our Services",
@@ -29,7 +29,7 @@ export const SEED_SETTINGS: SiteSettings = {
   about_title: "We help individuals and businesses set up, expand and succeed globally.",
   about_highlight_word: "succeed",
   about_description:
-    "NN Group (Noor Ala Noor Global Trading & Tourism) is a multi-sector business group providing integrated solutions in business setup, global travel & tourism, e-commerce, and luxury real estate. With a strong presence across GCC and Asia, we help individuals and businesses grow with confidence.",
+    "NN Group (Noor Ala Noor Global Trading & Tourism) is a multi-sector business group providing integrated solutions across business setup, global travel & tourism, e-commerce, luxury real estate, Makkah tea & pilgrim hospitality (NN Food Booking), and turnkey construction & interior design.",
   stat_clients: "5,000+",
   stat_clients_label: "Clients Served",
   stat_countries: "6+",
@@ -42,9 +42,9 @@ export const SEED_SETTINGS: SiteSettings = {
     "Serving clients across the GCC, India, Southeast Asia and beyond with dedicated regional desks and licensed partners.",
   cta_title: "Let's Build Your Global Success Story.",
   cta_subtitle:
-    "Get expert guidance for business setup, travel, visa, e-commerce or real estate investment. Our team is ready to help you.",
-  phone: "+91 98461 67851",
-  whatsapp: "+919846167851",
+    "Get expert guidance for business setup, travel, visa, e-commerce, real estate, Makkah hospitality, or construction & interior design. Our team is ready to help you.",
+  phone: "+91 99461 83542",
+  whatsapp: "+919946183542",
   email: "info@nngroup.com",
   address: "Kerala, India & Dubai, UAE",
   story_video_url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
@@ -522,6 +522,243 @@ export const SEED_SECTORS: Sector[] = [
     display_order: 4,
     active: true,
   },
+  {
+    id: "sec-makkah-hospitality",
+    slug: "makkah-hospitality",
+    title: "Makkah Tea & Pilgrim Hospitality",
+    short_title: "Makkah Tea & Hospitality",
+    eyebrow: "NN FOOD BOOKING · MAKKAH & MADINAH",
+    tagline: "Serving Hot Tea, Refreshments & Charity Meals Around the Holy Mosques",
+    description:
+      "Sponsor traditional hot milk tea, black tea, fresh lime juice, Arabic coffee, and hot biryani meals served free to pilgrims in Makkah & Madinah — with real-time WhatsApp proof.",
+    hero_description:
+      "Through NN Food Booking, NN Group brings heartfelt charity hospitality to Makkah Al-Mukarramah and Madinah Al-Munawwarah. Sponsor hot tea, chilled lime juice, and freshly prepared meals in the name of your loved ones — distributed free around Masjid al-Haram and Masjid an-Nabawi with verified WhatsApp photo and video updates.",
+    image:
+      "https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1200&q=85",
+    hero_image:
+      "https://images.unsplash.com/photo-1553755088-ef1973c7b4a1?auto=format&fit=crop&w=1800&q=85",
+    icon: "coffee",
+    stats: [
+      { value: "125,400+", label: "Tea & Juice Served" },
+      { value: "48,290+", label: "Meals Distributed" },
+      { value: "100% Free", label: "Charity Guarantee" },
+      { value: "2 Holy Cities", label: "Makkah & Madinah" },
+    ],
+    highlights: [
+      "Daily Hot Milk Tea, Black Tea & Spiced Chai Served Near Masjid al-Haram",
+      "Chilled Fresh Lime Juice, Arabic Coffee & Bottled Water for Pilgrims",
+      "Freshly Cooked Chicken, Beef & Mutton Biryani Charity Distributions",
+      "Personal Intention (Niyyah) Honored in the Name of Parents & Loved Ones",
+      "Real-Time Photo & Video Distribution Proof Sent Directly via WhatsApp",
+      "Active On-Ground Kitchen & Serving Teams in Makkah & Madinah",
+    ],
+    offerings: [
+      {
+        id: "mk-1",
+        title: "Pilgrim Tea & Refreshment Drive",
+        subtitle: "Warm traditional milk tea, black tea & chilled lime juice served around Haram",
+        price: "Custom Sponsorship",
+        badge: "Most Sponsored",
+        features: [
+          "Steaming Traditional Milk Tea & Aromatic Black Tea Cups",
+          "Chilled Fresh Lime Juice for Pilgrims in Makkah's Warmth",
+          "Served Hygienically Around Masjid al-Haram & Masjid an-Nabawi",
+          "Dedicated in Your Family or Loved One's Name (Niyyah)",
+          "Real-Time Photo & Video Proof Delivered on WhatsApp",
+        ],
+      },
+      {
+        id: "mk-2",
+        title: "Blessed Biryani & Meal Sponsorship",
+        subtitle: "Freshly cooked hot meals with drinking water delivered to those in need",
+        price: "Makkah & Madinah",
+        badge: "100% Charity",
+        features: [
+          "Choice of Chicken, Beef, or Mutton Biryani with Sealed Water",
+          "Prepared Daily by Certified Partner Kitchens in Saudi Arabia",
+          "100% Free Distribution to Umrah & Hajj Pilgrims and Workers",
+          "Digital Dedication Acknowledgement & Prayer Inclusion",
+          "Same-Day or Scheduled Distribution with Video Confirmation",
+        ],
+      },
+      {
+        id: "mk-3",
+        title: "Full-Day Sadaqah & Family Tribute",
+        subtitle: "Complete tea, Ajwa dates, Arabic coffee & meal drives for special occasions",
+        price: "Tailored Drive",
+        badge: "Family Tribute",
+        features: [
+          "Combined Tea, Arabic Coffee, Fresh Ajwa Dates & Full Meals",
+          "Optional Charity Livestock Feeding & Distribution Support",
+          "Ideal for Friday Sadaqah, Ramadan, Umrah & Memorial Tributes",
+          "Coordinated Across Both Makkah & Madinah Ground Teams",
+          "Dedicated WhatsApp Coordinator & Full Media Documentation",
+        ],
+      },
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Select Holy City & Service",
+        description:
+          "Choose Makkah Al-Mukarramah or Madinah Al-Munawwarah and select traditional tea, fresh lime juice, Arabic coffee, or hot biryani meals.",
+      },
+      {
+        step: "02",
+        title: "Add Your Dedication (Niyyah)",
+        description:
+          "Share the name of your parents, deceased loved ones, or personal prayer intention to be honored by our serving team.",
+      },
+      {
+        step: "03",
+        title: "Fresh Prep & Free Serving",
+        description:
+          "Our certified Saudi partner kitchens prepare every cup and meal hygienically and serve pilgrims and workers free around the Holy Mosques.",
+      },
+      {
+        step: "04",
+        title: "WhatsApp Photo & Video Proof",
+        description:
+          "Receive authentic, real-time photos and video verification of your tea and meal distribution directly on your WhatsApp.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I receive confirmation that my sponsored tea or meals were served in Makkah?",
+        answer:
+          "Every sponsorship includes real-time photo and video proof captured during preparation and serving around Masjid al-Haram or Masjid an-Nabawi, sent directly to your WhatsApp.",
+      },
+      {
+        question: "Can I sponsor tea or meals in the name of my parents or deceased loved ones?",
+        answer:
+          "Yes. You can dedicate your tea, refreshment, or meal sponsorship in the name of living or deceased loved ones, for health, gratitude, or general Sadaqah.",
+      },
+      {
+        question: "What items are available through NN Group's Makkah hospitality platform?",
+        answer:
+          "Through NN Food Booking (nnfoodbooking.com), you can sponsor traditional milk tea, black tea, chilled fresh lime juice, Arabic coffee with cardamom, fresh Ajwa dates, drinking water, and hot chicken, beef, or mutton biryani meals.",
+      },
+    ],
+    display_order: 5,
+    active: true,
+  },
+  {
+    id: "sec-construction-interior",
+    slug: "construction-interior",
+    title: "Construction & Interior Design",
+    short_title: "Construction & Interior",
+    eyebrow: "TURNKEY CIVIL BUILD & BESPOKE INTERIORS",
+    tagline: "Architectural Construction, Luxury Interiors & Turnkey Fit-Outs",
+    description:
+      "Turnkey residential villas, commercial buildings, civil contracting, bespoke architectural interiors, and modern office fit-outs across UAE, GCC & India.",
+    hero_description:
+      "From ground-up villa construction and structural engineering to luxury interior architecture, custom joinery, and Grade-A commercial fit-outs — NN Group delivers enduring craftsmanship with transparent timelines and single-point accountability.",
+    image:
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85",
+    hero_image:
+      "https://plus.unsplash.com/premium_photo-1681691912442-68c4179c530c?auto=format&fit=crop&w=1800&q=85",
+    icon: "hardhat",
+    stats: [
+      { value: "140+", label: "Projects Delivered" },
+      { value: "100%", label: "Turnkey Execution" },
+      { value: "GCC + IN", label: "Design & Build Reach" },
+      { value: "On-Time", label: "Milestone Handover" },
+    ],
+    highlights: [
+      "Turnkey Luxury Villa & Residential Building Construction",
+      "Bespoke Interior Architecture, 3D Visualization & Ambient Lighting",
+      "Commercial Offices, Retail Showrooms & Hospitality Fit-Outs",
+      "MEP Engineering, Structural Audits & Municipality Approvals",
+      "Custom Modular Kitchens, Architectural Joinery & Stonework",
+      "Dedicated Project Engineers, Clear BOQs & Post-Handover Support",
+    ],
+    offerings: [
+      {
+        id: "ci-1",
+        title: "Turnkey Villa & Civil Construction",
+        subtitle: "Complete structural build, MEP engineering & finishing from plot to keys",
+        price: "Design + Build",
+        badge: "Civil & Structural",
+        features: [
+          "Architectural Plans, Structural Drawings & Municipality Permits",
+          "Grade-A Concrete, Steel & Waterproofing Quality Benchmarks",
+          "Full MEP (Electrical, Plumbing, HVAC & Smart Home) Works",
+          "Weekly Engineer Site Reports & Milestone Billing Transparency",
+        ],
+      },
+      {
+        id: "ci-2",
+        title: "Luxury Interior Design & Fit-Out",
+        subtitle: "Bespoke residential interiors crafted with natural stone, timber & warm lighting",
+        price: "Turnkey Interiors",
+        badge: "Signature Craft",
+        features: [
+          "Spatial Planning, Mood Boards & Photorealistic 3D Renders",
+          "Custom Modular Kitchens, Wardrobes & Architectural Joinery",
+          "Italian-Style Flooring, Gypsum Ceilings & Accent Lighting",
+          "Complete Furnishing, Soft Decor & Final Deep Snagging",
+        ],
+      },
+      {
+        id: "ci-3",
+        title: "Commercial Offices & Retail Build-Outs",
+        subtitle: "High-impact corporate workspaces, showrooms & cafes ready for operation",
+        price: "Corporate Fit-Out",
+        badge: "Fast-Track B2B",
+        features: [
+          "Executive Boardrooms, Glass Partitions & Reception Lounges",
+          "Brand-Aligned Retail, Hospitality & Clinic Interior Execution",
+          "Fire Safety, Civil Defense & Landlord Fit-Out Approvals",
+          "Fast-Track Night/Weekend Scheduling for Minimal Downtime",
+        ],
+      },
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Site Survey & Concept Design",
+        description:
+          "We inspect your plot or shell space, align on architectural taste and functionality, and produce floor plans with 3D visualizations.",
+      },
+      {
+        step: "02",
+        title: "Engineering, BOQ & Permits",
+        description:
+          "Approve physical material samples, itemized bill of quantities, structural & MEP drawings, and municipality or landlord NOCs.",
+      },
+      {
+        step: "03",
+        title: "Precision Build & Interior Fit-Out",
+        description:
+          "Our site engineers and master craftsmen execute civil works, MEP, joinery, stonework, and lighting with weekly photo updates.",
+      },
+      {
+        step: "04",
+        title: "Quality Snagging & Handover",
+        description:
+          "Thorough multi-point inspection, final detailing, and seamless key handover backed by our workmanship warranty.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you handle both civil construction and interior design under one team?",
+        answer:
+          "Yes. NN Group operates as a unified design-and-build partner covering architectural concept, structural construction, MEP engineering, and luxury interior fit-outs under one contract.",
+      },
+      {
+        question: "Where do you undertake construction and interior design projects?",
+        answer:
+          "We execute residential villas, apartments, commercial offices, and retail interiors across the UAE (Dubai & Abu Dhabi), GCC hubs, and Kerala, India.",
+      },
+      {
+        question: "Will I receive 3D interior designs and a fixed material schedule before work starts?",
+        answer:
+          "Yes. Before site mobilization, you review photorealistic 3D visuals, curated physical material boards, and a clear milestone schedule with zero hidden costs.",
+      },
+    ],
+    display_order: 6,
+    active: true,
+  },
 ];
 
 export const SEED_PRODUCTS: EcommerceProduct[] = [
@@ -739,14 +976,14 @@ export const SEED_COUNTRIES: CountryMarket[] = [
     code: "SA",
     flag: "🇸🇦",
     region: "GCC",
-    hub_city: "Riyadh & Jeddah",
+    hub_city: "Riyadh, Jeddah, Makkah & Madinah",
     description:
-      "Supporting Vision 2030 market entry with MISA foreign investment licenses, corporate travel, Umrah services, and wholesale trading.",
+      "Supporting Vision 2030 market entry with MISA foreign investment licenses, corporate travel, Umrah mobility, and daily Makkah & Madinah pilgrim tea & meal hospitality through NN Food Booking.",
     services: [
       "MISA Company Formation",
+      "Makkah Tea & Pilgrim Hospitality",
       "Saudi Business & Umrah Visas",
-      "B2B Wholesale Trade",
-      "Corporate Mobility",
+      "Commercial Fit-Out & Advisory",
     ],
     office_address: "Olaya Business District, Riyadh, Saudi Arabia",
     active: true,
@@ -797,9 +1034,9 @@ export const SEED_COUNTRIES: CountryMarket[] = [
       "Our operational headquarters in Kerala powering global visa processing, Indian company & GST registrations, e-commerce tech, and agro-export sourcing.",
     services: [
       "Pvt Ltd, LLP & Export Setup",
+      "Turnkey Construction & Interiors",
       "Outbound GCC & Global Visas",
       "D2C E-Commerce Engineering",
-      "Spice & FMCG Export",
     ],
     office_address: "NN Group Towers, Kerala, India",
     active: true,
@@ -872,6 +1109,30 @@ export const SEED_TESTIMONIALS: Testimonial[] = [
       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
     rating: 5,
   },
+  {
+    id: "test-5",
+    name: "Haji Muhammed N.",
+    role: "Family Sponsor",
+    location: "Kerala & Makkah",
+    sector: "Makkah Hospitality",
+    quote:
+      "Sponsoring hot tea and biryani meals for pilgrims in Makkah in my late father's name was deeply moving. We received clear WhatsApp video proof the same day.",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+  },
+  {
+    id: "test-6",
+    name: "Nabeel & Amina K.",
+    role: "Villa Homeowners",
+    location: "Dubai & Calicut",
+    sector: "Construction & Interior",
+    quote:
+      "From civil execution to bespoke walnut joinery and warm architectural lighting, NN Group delivered our home interior ahead of schedule with extraordinary finish.",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+  },
 ];
 
 export const SEED_INSIGHTS: InsightArticle[] = [
@@ -937,6 +1198,38 @@ export const SEED_INSIGHTS: InsightArticle[] = [
     author: "NN Real Estate Advisory",
     read_time: "5 min read",
     published_at: "2026-10-10",
+    featured: false,
+  },
+  {
+    id: "ins-5",
+    slug: "makkah-tea-and-pilgrim-hospitality-sadaqah",
+    title: "Serving Hot Tea & Blessed Meals Around Masjid al-Haram Through NN Food Booking",
+    category: "Makkah Hospitality",
+    excerpt:
+      "How families worldwide sponsor daily traditional milk tea, fresh lime juice, and hot biryani meals for pilgrims in Makkah & Madinah with verified WhatsApp proof.",
+    content:
+      "In the blessed precincts of Makkah Al-Mukarramah and Madinah Al-Munawwarah, a warm cup of spiced tea after Fajr or a chilled lime drink beneath the midday sun brings profound comfort to visiting pilgrims and tireless workers.\n\nThrough NN Food Booking, NN Group coordinates certified Saudi kitchens and dedicated on-ground teams to prepare and serve over 125,400 cups of tea and juice and 48,290+ freshly cooked meals — 100% free to recipients.\n\nEvery sponsorship can be dedicated in the name of parents, deceased loved ones, or personal prayers, with real-time photo and video confirmation delivered directly to the sponsor's WhatsApp.",
+    image:
+      "https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1000&q=85",
+    author: "NN Makkah Hospitality Desk",
+    read_time: "4 min read",
+    published_at: "2026-12-12",
+    featured: true,
+  },
+  {
+    id: "ins-6",
+    slug: "turnkey-construction-interior-design-gcc-kerala",
+    title: "Turnkey Construction & Luxury Interiors: Building Timeless Spaces Across GCC & India",
+    category: "Construction & Interior",
+    excerpt:
+      "Why unified design-and-build delivery saves time, eliminates cost overruns, and elevates architectural finish for luxury villas and corporate offices.",
+    content:
+      "When civil contractors and interior studios work in silos, homeowners and corporate tenants face costly delays, mismatched MEP layouts, and inconsistent material finishes.\n\nNN Group's Construction & Interior Design division bridges civil engineering, architectural joinery, lighting design, and authority approvals under one accountable project desk — delivering move-in-ready villas, bespoke kitchens, and executive workspaces across UAE and Kerala.",
+    image:
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85",
+    author: "NN Design & Build Studio",
+    read_time: "5 min read",
+    published_at: "2026-12-08",
     featured: false,
   },
 ];

@@ -30,8 +30,8 @@ export default async function AboutPage() {
     },
     {
       year: "2026",
-      title: "Integrated E-Commerce & Digital Group Ecosystem",
-      desc: "Surpassed 5,000+ clients served across 4 core operating sectors with unified digital commerce and B2B distribution.",
+      title: "6-Sector Ecosystem: Makkah Hospitality & Design-Build",
+      desc: "Surpassed 5,000+ clients served across 6 core operating sectors — adding Makkah tea & pilgrim charity hospitality (NN Food Booking) and turnkey construction & interior design.",
     },
   ];
 
@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <Navbar phone={settings.phone} />
 
       {/* Emerald Page Hero */}
-      <section className="relative overflow-hidden bg-[#05261D] py-16 text-white lg:py-24">
+      <section className="relative overflow-hidden bg-[#05261D] py-10 text-white sm:py-16 lg:py-24">
         <div className="pointer-events-none absolute inset-0 opacity-20">
           <Image
             src={settings.hero_image}
@@ -55,10 +55,10 @@ export default async function AboutPage() {
               <span className="h-[1.5px] w-7 bg-[#E5C170]" />
               <span>ABOUT NN GROUP</span>
             </div>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:mt-4 sm:text-5xl">
               Built on Trust. Engineered for Global Growth.
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-3.5 text-[13.5px] leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
               {settings.about_description}
             </p>
           </div>
@@ -66,9 +66,9 @@ export default async function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-[24px] border border-[#E6E0D3] bg-white p-8 shadow-sm">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+          <div className="rounded-[20px] border border-[#E6E0D3] bg-white p-5 shadow-sm sm:rounded-[24px] sm:p-8">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#062C22] text-[#E5C170]">
               <Target className="h-6 w-6" />
             </div>
@@ -79,7 +79,7 @@ export default async function AboutPage() {
               across every sector we operate in.
             </p>
           </div>
-          <div className="rounded-[24px] bg-gradient-to-br from-[#062C22] to-[#0B4535] p-8 text-white shadow-xl">
+          <div className="rounded-[20px] bg-gradient-to-br from-[#062C22] to-[#0B4535] p-5 text-white shadow-xl sm:rounded-[24px] sm:p-8">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E5C170]/15 text-[#E5C170]">
               <Globe2 className="h-6 w-6" />
             </div>
@@ -151,16 +151,16 @@ export default async function AboutPage() {
         </div>
 
         {/* Sectors Quick Links */}
-        <div className="mt-16 rounded-[26px] border border-[#E6E0D3] bg-[#FAF9F6] p-8">
-          <h3 className="text-2xl font-extrabold text-[#0F231D]">
-            Our 4 Dedicated Operating Divisions
+        <div className="mt-10 rounded-[22px] border border-[#E6E0D3] bg-[#FAF9F6] p-5 sm:mt-16 sm:rounded-[26px] sm:p-8">
+          <h3 className="text-xl font-extrabold text-[#0F231D] sm:text-2xl">
+            Our {sectors.length} Dedicated Operating Divisions
           </h3>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {sectors.map((s) => (
               <Link
                 key={s.id}
                 href={`/sectors/${s.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E6E0D3] bg-white p-5 transition hover:border-[#062C22]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#E6E0D3] bg-white p-4 transition active:scale-[0.99] hover:border-[#062C22] sm:p-5"
               >
                 <div>
                   <CheckCircle2 className="h-5 w-5 text-[#0F523F]" />

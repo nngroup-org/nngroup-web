@@ -1,4 +1,4 @@
-import { Briefcase, Building2, Plane, ShoppingCart } from "lucide-react";
+import { Briefcase, Building2, Coffee, HardHat, Plane, ShoppingCart } from "lucide-react";
 import type { Sector } from "@/types/cms";
 
 export function SectorIcon({
@@ -15,6 +15,10 @@ export function SectorIcon({
       return <Plane className={className} />;
     case "shopping-cart":
       return <ShoppingCart className={className} />;
+    case "coffee":
+      return <Coffee className={className} />;
+    case "hardhat":
+      return <HardHat className={className} />;
     case "building":
     default:
       return <Building2 className={className} />;

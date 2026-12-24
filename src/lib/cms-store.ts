@@ -17,12 +17,17 @@ import type {
 const LOCAL_STORE_PATH = path.join(process.cwd(), ".nn-cms-store.json");
 
 async function readLocalStore(): Promise<CMSStorePayload> {
+  const seed = getInitialSeedPayload();
   try {
     const raw = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
     const parsed = JSON.parse(raw) as CMSStorePayload;
-    return { ...getInitialSeedPayload(), ...parsed, source: "local-seed" };
+    const existingSlugs = new Set((parsed.sectors || []).map((s) => s.slug));
+    const missingSectors = seed.sectors.filter((s) => !existingSlugs.has(s.slug));
+    const mergedSectors = [...(parsed.sectors || []), ...missingSectors].sort(
+      (a, b) => a.display_order - b.display_order
+    );
+    return { ...seed, ...parsed, sectors: mergedSectors, source: "local-seed" };
   } catch {
-    const seed = getInitialSeedPayload();
     try {
       await fs.writeFile(LOCAL_STORE_PATH, JSON.stringify(seed, null, 2), "utf-8");
     } catch {

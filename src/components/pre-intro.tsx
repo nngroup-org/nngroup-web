@@ -63,7 +63,7 @@ export function PreIntro() {
             y: "-100%",
             transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#041E17] px-6 text-white select-none"
+          className="fixed inset-0 z-[100] flex h-[100dvh] flex-col items-center justify-center overflow-hidden bg-[#041E17] px-5 text-white select-none"
           aria-label="NN Group brand introduction"
         >
           {/* Ambient Champagne-Gold Light Bloom ("Noor" = Light) */}
@@ -96,7 +96,7 @@ export function PreIntro() {
 
           {/* Center Orbital Stage */}
           <div className="relative flex flex-col items-center">
-            <div className="relative flex h-52 w-52 items-center justify-center sm:h-56 sm:w-56">
+            <div className="relative flex h-40 w-40 items-center justify-center sm:h-56 sm:w-56">
               {/* Precision Gold SVG Ring Drawing Itself */}
               <svg
                 viewBox="0 0 220 220"
@@ -143,7 +143,7 @@ export function PreIntro() {
                 initial={{ scale: 0.82, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.22, duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-44 w-44 overflow-hidden rounded-full sm:h-48 sm:w-48"
+                className="relative h-32 w-32 overflow-hidden rounded-full sm:h-48 sm:w-48"
               >
                 <Image
                   src="/images/logo.png"
@@ -186,12 +186,12 @@ export function PreIntro() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.62, duration: 0.5 }}
-              className="mt-7 max-w-xl text-center"
+              className="mt-5 max-w-xl text-center sm:mt-7"
             >
-              <p className="text-[11px] font-bold tracking-[0.26em] text-[#F0D28C] uppercase sm:text-xs">
+              <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#F0D28C] uppercase sm:text-xs sm:tracking-[0.26em]">
                 Your Journey Begins With Light
               </p>
-              <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium tracking-[0.14em] text-white/65 uppercase sm:text-xs">
+              <p className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[10px] font-medium tracking-[0.11em] text-white/65 uppercase sm:gap-x-2 sm:text-xs sm:tracking-[0.14em]">
                 <span className="whitespace-nowrap">Business Setup</span>
                 <span className="text-[#E5C170]/60">·</span>
                 <span className="whitespace-nowrap">Travel &amp; Visa</span>
@@ -199,6 +199,10 @@ export function PreIntro() {
                 <span className="whitespace-nowrap">E-Commerce</span>
                 <span className="text-[#E5C170]/60">·</span>
                 <span className="whitespace-nowrap">Real Estate</span>
+                <span className="text-[#E5C170]/60">·</span>
+                <span className="whitespace-nowrap text-[#F0D28C]">Makkah Hospitality</span>
+                <span className="text-[#E5C170]/60">·</span>
+                <span className="whitespace-nowrap">Construction &amp; Interior</span>
               </p>
             </motion.div>
 

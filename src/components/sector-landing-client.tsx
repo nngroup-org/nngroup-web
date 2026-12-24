@@ -3,20 +3,29 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   Bath,
   BedDouble,
   Building2,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Coffee,
+  Compass,
+  HardHat,
+  Heart,
+  Layers,
   MapPin,
   Maximize2,
+  MessageCircle,
   Minus,
   Plus,
+  Ruler,
   ShoppingBag,
   Sparkles,
   Star,
@@ -29,6 +38,12 @@ import { Footer } from "@/components/footer";
 import { CtaBanner } from "@/components/cta-banner";
 import { SectorIcon } from "@/components/sector-icon";
 import { useEnquiryModal } from "@/components/providers";
+import {
+  EDITORIAL_EASE,
+  MotionReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion-primitives";
 import { cn } from "@/lib/utils";
 import type { CMSStorePayload, EcommerceProduct, SectorSlug } from "@/types/cms";
 
@@ -55,7 +70,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
     return cms.travelPackages.filter((t) => t.category === travelFilter);
   }, [cms.travelPackages, travelFilter]);
 
-  // Real Estate Featured Properties Filter State (No currency/price display)
+  // Real Estate Featured Properties Filter State
   const [propertyFilter, setPropertyFilter] = useState<string>("All");
   const featuredProperties = useMemo(
     () => [
@@ -120,7 +135,150 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
     return featuredProperties.filter((p) => p.category === propertyFilter);
   }, [featuredProperties, propertyFilter]);
 
-  // E-Commerce Storefront Filter & Enquiry Shortlist Drawer State (No prices)
+  // Makkah Hospitality Interactive City & Menu Filter
+  const [holyCity, setHolyCity] = useState<"Makkah Al-Mukarramah" | "Madinah Al-Munawwarah">(
+    "Makkah Al-Mukarramah"
+  );
+  const [makkahFilter, setMakkahFilter] = useState<string>("All");
+  const makkahItems = useMemo(
+    () => [
+      {
+        id: "mk-item-1",
+        title: "Traditional Milk Tea (Spiced Chai)",
+        category: "Tea & Drinks",
+        badge: "Most Sponsored",
+        tag: "Served Hot Around Haram",
+        description:
+          "Steaming cups of rich traditional milk tea infused with cardamom, prepared hygienically and served free to Umrah & Hajj pilgrims.",
+        image:
+          "https://images.unsplash.com/photo-1762708156343-26472227daeb?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "mk-item-2",
+        title: "Freshly Brewed Black Tea",
+        category: "Tea & Drinks",
+        badge: "Pilgrim Favorite",
+        tag: "Morning & Evening Serving",
+        description:
+          "Aromatic traditional black tea brewed fresh in certified local kitchens and distributed warm after prayers around the Holy Mosque.",
+        image:
+          "https://images.unsplash.com/photo-1652428819320-82138fbdb6c3?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "mk-item-3",
+        title: "Chilled Fresh Lime Juice",
+        category: "Tea & Drinks",
+        badge: "Cooling Relief",
+        tag: "Midday Pilgrim Refreshment",
+        description:
+          "Refreshing chilled fresh lime juice served in sealed cups to relieve thirst for pilgrims walking under the Makkah sun.",
+        image:
+          "https://plus.unsplash.com/premium_photo-1722194069219-16ec49c08625?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "mk-item-4",
+        title: "Chicken, Beef & Mutton Biryani + Water",
+        category: "Hot Meals",
+        badge: "100% Free Charity",
+        tag: "Sealed Meal + Drinking Water",
+        description:
+          "Freshly cooked fragrant biryani meals paired with bottled drinking water, distributed free to pilgrims, workers, and families in need.",
+        image:
+          "https://plus.unsplash.com/premium_photo-1694141252774-c937d97641da?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "mk-item-5",
+        title: "Arabic Coffee & Fresh Ajwa Dates",
+        category: "Dates & Coffee",
+        badge: "Sunnah Hospitality",
+        tag: "Cardamom Gahwa & Dates",
+        description:
+          "Traditional Arabian cardamom coffee paired with fresh Madinah Ajwa dates — an honored Sadaqah gesture for pilgrims and families.",
+        image:
+          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "mk-item-6",
+        title: "Full-Day Holy City Sadaqah Drive",
+        category: "Hot Meals",
+        badge: "Family Dedication",
+        tag: "Makkah & Madinah Teams",
+        description:
+          "Complete breakfast, tea, juice, and hot dinner distribution dedicated in the name of parents or loved ones with full WhatsApp video proof.",
+        image:
+          "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=85",
+      },
+    ],
+    []
+  );
+
+  const filteredMakkahItems = useMemo(() => {
+    if (makkahFilter === "All") return makkahItems;
+    return makkahItems.filter((item) => item.category === makkahFilter);
+  }, [makkahItems, makkahFilter]);
+
+  // Construction & Interior Design Portfolio Filter
+  const [buildFilter, setBuildFilter] = useState<string>("All");
+  const buildProjects = useMemo(
+    () => [
+      {
+        id: "build-1",
+        title: "Turnkey Structural & Villa Engineering",
+        location: "Dubai & Kerala",
+        category: "Civil Construction",
+        badge: "Structural & MEP",
+        scope: "Design + Build",
+        timeline: "Milestone Tracked",
+        finish: "Grade-A Civil",
+        image:
+          "https://plus.unsplash.com/premium_photo-1681691912442-68c4179c530c?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "build-2",
+        title: "Contemporary Architectural Living Interior",
+        location: "Dubai Hills & Calicut",
+        category: "Luxury Interiors",
+        badge: "Signature Interior",
+        scope: "Full Turnkey",
+        timeline: "3D Approved",
+        finish: "Timber & Brass",
+        image:
+          "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "build-3",
+        title: "Bespoke Modular Kitchen & Oak Joinery",
+        location: "UAE & Kochi",
+        category: "Bespoke Kitchens",
+        badge: "Custom Carpentry",
+        scope: "Joinery + Stone",
+        timeline: "Precision Fit",
+        finish: "Quartz & Oak",
+        image:
+          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=85",
+      },
+      {
+        id: "build-4",
+        title: "Executive Corporate Office & Glass Fit-Out",
+        location: "Business Bay, Dubai",
+        category: "Commercial Fit-Out",
+        badge: "Authority Approved",
+        scope: "MEP + Acoustics",
+        timeline: "Fast-Track B2B",
+        finish: "Grade-A Office",
+        image:
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+      },
+    ],
+    []
+  );
+
+  const filteredBuildProjects = useMemo(() => {
+    if (buildFilter === "All") return buildProjects;
+    return buildProjects.filter((p) => p.category === buildFilter);
+  }, [buildProjects, buildFilter]);
+
+  // E-Commerce Storefront Filter & Enquiry Shortlist Drawer State
   const [productCategory, setProductCategory] = useState<string>("All");
   const [cart, setCart] = useState<{ product: EcommerceProduct; qty: number }[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -158,6 +316,8 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
     );
   };
 
+  const waDigits = (cms.settings.whatsapp || cms.settings.phone).replace(/[^0-9]/g, "");
+
   return (
     <div className="min-h-screen bg-[#F5F3EE]">
       <Navbar phone={cms.settings.phone} />
@@ -165,93 +325,413 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
       {/* ================================================================
           BESPOKE SECTOR HERO
       ================================================================ */}
-      <section className="relative overflow-hidden bg-[#05261D] pb-16 pt-12 text-white lg:pb-24 lg:pt-16">
+      <section className="relative overflow-hidden bg-[#05261D] pb-12 pt-8 text-white sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-16">
         <div className="pointer-events-none absolute inset-0">
-          <Image
-            src={sector.hero_image}
-            alt={sector.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#041E17] via-[#05261D]/90 to-[#05261D]/65" />
+          <motion.div
+            initial={{ scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2, ease: EDITORIAL_EASE }}
+            className="relative h-full w-full"
+          >
+            <Image
+              src={sector.hero_image}
+              alt={sector.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-32"
+            />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#041E17] via-[#05261D]/90 to-[#05261D]/60" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5C170]/35 bg-[#E5C170]/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.2em] text-[#E5C170] uppercase">
-                <SectorIcon icon={sector.icon} className="h-3.5 w-3.5" />
-                <span>{sector.eyebrow}</span>
+          <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+              className="lg:col-span-7"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5C170]/35 bg-[#E5C170]/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-[#E5C170] uppercase sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]">
+                <SectorIcon icon={sector.icon} className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{sector.eyebrow}</span>
               </div>
 
-              <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+              <h1 className="mt-3.5 text-[28px] font-extrabold leading-[1.12] tracking-tight sm:mt-4 sm:text-5xl">
                 {sector.title}
               </h1>
-              <p className="mt-3 text-lg font-semibold text-[#F0D28C] sm:text-xl">
+              <p className="mt-2.5 text-[15.5px] font-semibold text-[#F0D28C] sm:mt-3 sm:text-xl">
                 {sector.tagline}
               </p>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              <p className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
                 {sector.hero_description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => openEnquiry({ sector: sector.title })}
-                  className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold"
-                >
-                  {slug === "ecommerce"
-                    ? "Launch Your Store / Enquire"
-                    : slug === "travel-visa"
-                      ? "Apply for Visa / Book Trip"
-                      : slug === "real-estate"
-                        ? "Book Property Consultation"
-                        : "Start Company Setup"}
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <a
-                  href="#division-showcase"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15"
-                >
-                  {slug === "ecommerce"
-                    ? "Browse Flagship Products"
-                    : slug === "travel-visa"
-                      ? "Explore Packages & Visas"
-                      : slug === "business-setup"
-                        ? "Explore Setup Solutions"
-                        : "Browse Featured Properties"}
-                </a>
+              <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                {slug === "makkah-hospitality" ? (
+                  <>
+                    <a
+                      href="https://nnfoodbooking.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold shadow-lg sm:w-auto"
+                    >
+                      <Heart className="h-4 w-4 fill-current" />
+                      Sponsor on NN Food Booking
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => openEnquiry({ sector: sector.title })}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#E5C170]/60 hover:bg-white/15 sm:w-auto"
+                    >
+                      Enquire / Dedicate Drive
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openEnquiry({ sector: sector.title })}
+                      className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:w-auto"
+                    >
+                      {slug === "ecommerce"
+                        ? "Launch Your Store / Enquire"
+                        : slug === "travel-visa"
+                          ? "Apply for Visa / Book Trip"
+                          : slug === "real-estate"
+                            ? "Book Property Consultation"
+                            : slug === "construction-interior"
+                              ? "Request Free Site & Design Quote"
+                              : "Start Company Setup"}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                    <a
+                      href="#division-showcase"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15 sm:w-auto"
+                    >
+                      {slug === "ecommerce"
+                        ? "Browse Flagship Products"
+                        : slug === "travel-visa"
+                          ? "Explore Packages & Visas"
+                          : slug === "business-setup"
+                            ? "Explore Setup Solutions"
+                            : slug === "construction-interior"
+                              ? "Explore Design & Build Portfolio"
+                              : "Browse Featured Properties"}
+                    </a>
+                  </>
+                )}
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Stats Grid */}
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
+            <StaggerContainer
+              staggerDelay={0.07}
+              className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:col-span-5"
+            >
               {sector.stats.map((st) => (
-                <div
-                  key={st.label}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md"
-                >
-                  <p className="text-2xl font-extrabold text-[#F0D28C] sm:text-3xl">
-                    {st.value}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-white/75">{st.label}</p>
-                </div>
+                <StaggerItem key={st.label}>
+                  <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 backdrop-blur-md sm:p-5">
+                    <p className="text-xl font-extrabold text-[#F0D28C] sm:text-3xl">
+                      {st.value}
+                    </p>
+                    <p className="mt-1 text-[11px] font-medium text-white/75 sm:text-xs">
+                      {st.label}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          SECTOR-SPECIFIC SHOWCASES (NO CURRENCY PRICES — PURE SHOWCASE)
+          SECTOR-SPECIFIC SHOWCASES
       ================================================================ */}
       <section
         id="division-showcase"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
       >
-        {/* 1. E-COMMERCE SECTOR: CURATED PRODUCT DISPLAY */}
+        {/* 1. MAKKAH TEA & PILGRIM HOSPITALITY SHOWCASE */}
+        {slug === "makkah-hospitality" && (
+          <div className="mb-16">
+            {/* Direct NN Food Booking Verification Banner */}
+            <MotionReveal className="mb-10 rounded-[24px] border border-[#E5C170]/50 bg-gradient-to-r from-[#062C22] via-[#093D2F] to-[#062C22] p-6 text-white shadow-xl sm:p-8">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#E5C170]/15 px-3 py-1 text-[11px] font-bold tracking-wider text-[#F0D28C] uppercase">
+                    <Camera className="h-3.5 w-3.5" /> Verified Photo &amp; Video Proof on WhatsApp
+                  </div>
+                  <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+                    Sponsor Tea &amp; Meals in the Name of Your Loved Ones
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">
+                    Choose <strong className="text-[#F0D28C]">{holyCity}</strong> below, select
+                    traditional milk tea, black tea, chilled lime juice, or hot biryani packs, and
+                    receive real-time photo &amp; video verification when our ground team serves
+                    pilgrims around the Holy Mosque.
+                  </p>
+                </div>
+                <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
+                  <a
+                    href="https://nnfoodbooking.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold sm:w-auto"
+                  >
+                    Visit nnfoodbooking.com <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
+                      `Assalamu Alaikum NN Group, I want to sponsor Makkah Tea / Meals in ${holyCity}.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20 sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#E5C170]" /> WhatsApp Coordinator
+                  </a>
+                </div>
+              </div>
+            </MotionReveal>
+
+            {/* City Toggle + Category Filter Bar */}
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
+                  <Coffee className="h-3.5 w-3.5" />
+                  <span>MAKKAH &amp; MADINAH SERVING MENU</span>
+                </div>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F231D]">
+                  Fresh Tea, Refreshments &amp; Charity Meals
+                </h2>
+              </div>
+
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                {/* Holy City Switcher */}
+                <div className="inline-flex rounded-full border border-[#DDD7CA] bg-white p-1">
+                  {(["Makkah Al-Mukarramah", "Madinah Al-Munawwarah"] as const).map((city) => (
+                    <button
+                      key={city}
+                      type="button"
+                      onClick={() => setHolyCity(city)}
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-bold transition",
+                        holyCity === city
+                          ? "bg-[#062C22] text-[#E5C170] shadow-sm"
+                          : "text-[#2C413A] hover:text-[#062C22]"
+                      )}
+                    >
+                      {city.split(" ")[0]}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Category Filter Pills */}
+                <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:pb-0">
+                  {["All", "Tea & Drinks", "Hot Meals", "Dates & Coffee"].map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setMakkahFilter(cat)}
+                      className={cn(
+                        "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
+                        makkahFilter === cat
+                          ? "bg-[#E5C170] text-[#05261D] shadow-sm"
+                          : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
+                      )}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <motion.div
+              layout
+              className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredMakkahItems.map((item) => (
+                  <motion.div
+                    layout
+                    key={item.id}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                    className="nn-card-hover group flex flex-col overflow-hidden rounded-[22px] border border-[#E6E0D3] bg-white shadow-sm"
+                  >
+                    <div className="relative h-60 w-full overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                      <span className="absolute left-3.5 top-3.5 rounded-full bg-[#E5C170] px-3 py-1 text-[11px] font-bold text-[#05261D] shadow">
+                        {item.badge}
+                      </span>
+                      <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1 rounded-full bg-[#05261D]/85 px-3 py-1 text-[11px] font-semibold text-[#F0D28C] backdrop-blur-sm">
+                        <MapPin className="h-3 w-3" /> {holyCity}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-[11px] font-bold tracking-wider text-[#B89242] uppercase">
+                        {item.tag}
+                      </p>
+                      <h3 className="mt-1 text-lg font-bold text-[#0F231D]">{item.title}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-[#556B63]">
+                        {item.description}
+                      </p>
+
+                      <div className="mt-5 flex items-center gap-2 border-t border-[#F0ECE2] pt-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openEnquiry({
+                              sector: "Makkah Tea & Pilgrim Hospitality",
+                              subject: `${item.title} in ${holyCity}`,
+                            })
+                          }
+                          className="btn-gold flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold"
+                        >
+                          <Heart className="h-3.5 w-3.5" /> Sponsor Now
+                        </button>
+                        <a
+                          href="https://nnfoodbooking.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center rounded-full border border-[#DDD7CA] bg-[#FAF9F6] px-3.5 py-2.5 text-xs font-bold text-[#062C22] transition hover:border-[#062C22] hover:bg-white"
+                        >
+                          Portal <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        )}
+
+        {/* 2. CONSTRUCTION & INTERIOR DESIGN PORTFOLIO SHOWCASE */}
+        {slug === "construction-interior" && (
+          <div className="mb-16">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
+                  <HardHat className="h-3.5 w-3.5" />
+                  <span>DESIGN &amp; BUILD SHOWCASE</span>
+                </div>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F231D]">
+                  Architectural Construction &amp; Bespoke Interior Works
+                </h2>
+              </div>
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
+                {[
+                  "All",
+                  "Civil Construction",
+                  "Luxury Interiors",
+                  "Bespoke Kitchens",
+                  "Commercial Fit-Out",
+                ].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setBuildFilter(cat)}
+                    className={cn(
+                      "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
+                      buildFilter === cat
+                        ? "bg-[#062C22] text-[#E5C170] shadow-sm"
+                        : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <motion.div layout className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <AnimatePresence mode="popLayout">
+                {filteredBuildProjects.map((project) => (
+                  <motion.div
+                    layout
+                    key={project.id}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                    className="nn-card-hover group overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm"
+                  >
+                    <div className="relative h-64 w-full overflow-hidden">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <span className="absolute left-4 top-4 rounded-full bg-[#E5C170] px-3 py-1 text-xs font-bold text-[#062C22]">
+                        {project.badge}
+                      </span>
+                      <span className="absolute right-4 top-4 rounded-full bg-[#062C22]/90 px-3 py-1 text-xs font-bold text-[#F0D28C] backdrop-blur-sm">
+                        {project.category}
+                      </span>
+                      <div className="absolute bottom-4 left-4 right-4 text-white">
+                        <p className="inline-flex items-center gap-1 text-xs font-semibold text-[#F0D28C]">
+                          <MapPin className="h-3.5 w-3.5" /> {project.location}
+                        </p>
+                        <h3 className="mt-0.5 text-xl font-bold">{project.title}</h3>
+                      </div>
+                    </div>
+
+                    <div className="p-4 sm:p-6">
+                      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#FAF9F6] p-2.5 text-center text-[11px] font-semibold text-[#2C413A] sm:gap-2 sm:p-3 sm:text-xs">
+                        <div className="flex flex-col items-center justify-center gap-1 px-1 sm:flex-row sm:gap-1.5">
+                          <Compass className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                          <span className="leading-tight">{project.scope}</span>
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-1 border-x border-[#E6E0D3] px-1 sm:flex-row sm:gap-1.5">
+                          <Ruler className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                          <span className="leading-tight">{project.timeline}</span>
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-1 px-1 sm:flex-row sm:gap-1.5">
+                          <Layers className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                          <span className="leading-tight">{project.finish}</span>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openEnquiry({
+                            sector: "Construction & Interior Design",
+                            subject: `${project.title} (${project.category})`,
+                          })
+                        }
+                        className="btn-gold mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold"
+                      >
+                        Request Site Visit &amp; 3D Proposal <ArrowUpRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        )}
+
+        {/* 3. E-COMMERCE SECTOR: CURATED PRODUCT DISPLAY */}
         {slug === "ecommerce" && (
           <div className="mb-16">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -274,15 +754,14 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               </button>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
               {productCategories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setProductCategory(cat)}
                   className={cn(
-                    "rounded-full px-4 py-2 text-xs font-bold transition",
+                    "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
                     productCategory === cat
                       ? "bg-[#062C22] text-[#E5C170] shadow-sm"
                       : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
@@ -293,12 +772,11 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               ))}
             </div>
 
-            {/* Product Grid (Photos, Ratings & Specs — Zero Currency Prices) */}
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="group flex flex-col overflow-hidden rounded-[22px] border border-[#E6E0D3] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="nn-card-hover group flex flex-col overflow-hidden rounded-[22px] border border-[#E6E0D3] bg-white shadow-sm"
                 >
                   <div className="relative h-64 w-full overflow-hidden bg-[#F4F2EC]">
                     <Image
@@ -323,9 +801,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     <p className="text-[11px] font-bold tracking-wider text-[#B89242] uppercase">
                       {product.category}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-[#0F231D]">
-                      {product.name}
-                    </h3>
+                    <h3 className="mt-1 text-lg font-bold text-[#0F231D]">{product.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-[#556B63]">
                       {product.short_description}
                     </p>
@@ -349,7 +825,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
           </div>
         )}
 
-        {/* 2. TRAVEL & VISA SECTOR: CURATED PACKAGES & VISA DESK */}
+        {/* 4. TRAVEL & VISA SECTOR: CURATED PACKAGES & VISA DESK */}
         {slug === "travel-visa" && (
           <div className="mb-16">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -362,24 +838,22 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                   Handpicked Destinations &amp; Priority Visa Processing
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {["All", "Holiday Package", "Visa Service", "Umrah & Pilgrimage"].map(
-                  (cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setTravelFilter(cat)}
-                      className={cn(
-                        "rounded-full px-4 py-2 text-xs font-bold transition",
-                        travelFilter === cat
-                          ? "bg-[#062C22] text-[#E5C170]"
-                          : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
-                      )}
-                    >
-                      {cat}
-                    </button>
-                  )
-                )}
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
+                {["All", "Holiday Package", "Visa Service", "Umrah & Pilgrimage"].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setTravelFilter(cat)}
+                    className={cn(
+                      "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
+                      travelFilter === cat
+                        ? "bg-[#062C22] text-[#E5C170]"
+                        : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -387,7 +861,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               {filteredTravel.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className="group overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm transition hover:shadow-xl"
+                  className="nn-card-hover group overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm"
                 >
                   <div className="relative h-60 w-full overflow-hidden">
                     <Image
@@ -422,10 +896,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     </div>
                     <ul className="mt-4 space-y-2">
                       {pkg.inclusions.map((inc) => (
-                        <li
-                          key={inc}
-                          className="flex items-start gap-2 text-sm text-[#2C413A]"
-                        >
+                        <li key={inc} className="flex items-start gap-2 text-sm text-[#2C413A]">
                           <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F523F]" />
                           <span>{inc}</span>
                         </li>
@@ -450,7 +921,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
           </div>
         )}
 
-        {/* 3. REAL ESTATE SECTOR: CURATED LUXURY PROPERTY SHOWCASE */}
+        {/* 5. REAL ESTATE SECTOR: CURATED LUXURY PROPERTY SHOWCASE */}
         {slug === "real-estate" && (
           <div className="mb-16">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -463,24 +934,22 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                   Featured Luxury Residences &amp; Commercial Spaces
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {["All", "Luxury Villas", "Apartments", "Off-Plan", "Commercial"].map(
-                  (cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setPropertyFilter(cat)}
-                      className={cn(
-                        "rounded-full px-4 py-2 text-xs font-bold transition",
-                        propertyFilter === cat
-                          ? "bg-[#062C22] text-[#E5C170]"
-                          : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
-                      )}
-                    >
-                      {cat}
-                    </button>
-                  )
-                )}
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
+                {["All", "Luxury Villas", "Apartments", "Off-Plan", "Commercial"].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setPropertyFilter(cat)}
+                    className={cn(
+                      "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
+                      propertyFilter === cat
+                        ? "bg-[#062C22] text-[#E5C170]"
+                        : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -488,7 +957,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               {filteredProperties.map((prop) => (
                 <div
                   key={prop.id}
-                  className="group overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="nn-card-hover group overflow-hidden rounded-[24px] border border-[#E6E0D3] bg-white shadow-sm"
                 >
                   <div className="relative h-64 w-full overflow-hidden">
                     <Image
@@ -513,19 +982,19 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     </div>
                   </div>
 
-                  <div className="p-6">
-                    <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#FAF9F6] p-3 text-center text-xs font-semibold text-[#2C413A]">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <BedDouble className="h-4 w-4 text-[#0F523F]" />
-                        <span>{prop.beds}</span>
+                  <div className="p-4 sm:p-6">
+                    <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#FAF9F6] p-2.5 text-center text-[11px] font-semibold text-[#2C413A] sm:gap-2 sm:p-3 sm:text-xs">
+                      <div className="flex flex-col items-center justify-center gap-1 px-1 sm:flex-row sm:gap-1.5">
+                        <BedDouble className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                        <span className="leading-tight">{prop.beds}</span>
                       </div>
-                      <div className="flex items-center justify-center gap-1.5 border-x border-[#E6E0D3]">
-                        <Bath className="h-4 w-4 text-[#0F523F]" />
-                        <span>{prop.baths}</span>
+                      <div className="flex flex-col items-center justify-center gap-1 border-x border-[#E6E0D3] px-1 sm:flex-row sm:gap-1.5">
+                        <Bath className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                        <span className="leading-tight">{prop.baths}</span>
                       </div>
-                      <div className="flex items-center justify-center gap-1.5">
-                        <Maximize2 className="h-4 w-4 text-[#0F523F]" />
-                        <span>{prop.area}</span>
+                      <div className="flex flex-col items-center justify-center gap-1 px-1 sm:flex-row sm:gap-1.5">
+                        <Maximize2 className="h-4 w-4 shrink-0 text-[#0F523F]" />
+                        <span className="leading-tight">{prop.area}</span>
                       </div>
                     </div>
 
@@ -549,9 +1018,9 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
         )}
 
         {/* ================================================================
-            SERVICE PACKAGES / OFFERINGS (All 4 Sectors — Clean No-Price Cards)
+            SERVICE PACKAGES / OFFERINGS (All 6 Sectors)
         ================================================================ */}
-        <div>
+        <MotionReveal>
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
               <span className="h-[1.5px] w-6 bg-[#D4AF61]" />
@@ -567,15 +1036,15 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               <div
                 key={offering.id}
                 className={cn(
-                  "flex flex-col justify-between rounded-[24px] border p-7 transition",
+                  "nn-card-hover flex flex-col justify-between rounded-[20px] border p-5 sm:rounded-[24px] sm:p-7",
                   idx === 1
                     ? "border-[#062C22] bg-[#062C22] text-white shadow-2xl"
                     : "border-[#E6E0D3] bg-white text-[#0F231D] shadow-sm"
                 )}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xl font-bold">{offering.title}</h3>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className="text-lg font-bold sm:text-xl">{offering.title}</h3>
                     {offering.badge && (
                       <span
                         className={cn(
@@ -628,55 +1097,60 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     idx === 1 ? "btn-gold" : "btn-emerald"
                   )}
                 >
-                  Request Consultation <ArrowUpRight className="h-4 w-4" />
+                  {slug === "makkah-hospitality" ? "Sponsor / Enquire" : "Request Consultation"}{" "}
+                  <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
             ))}
           </div>
-        </div>
+        </MotionReveal>
 
         {/* ================================================================
             HOW IT WORKS (4-STEP EXECUTION PROCESS)
         ================================================================ */}
-        <div className="mt-20">
+        <MotionReveal className="mt-14 sm:mt-20">
           <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
             <span className="h-[1.5px] w-6 bg-[#D4AF61]" />
             <span>EXECUTION ROADMAP</span>
           </div>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F231D]">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0F231D] sm:text-3xl">
             How We Deliver Results
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerContainer
+            staggerDelay={0.07}
+            className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+          >
             {sector.process.map((step) => (
-              <div
-                key={step.step}
-                className="rounded-2xl border border-[#E6E0D3] bg-white p-6"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#062C22] text-sm font-extrabold text-[#E5C170]">
-                  {step.step}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-[#0F231D]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#556B63]">
-                  {step.description}
-                </p>
-              </div>
+              <StaggerItem key={step.step}>
+                <div className="nn-card-hover flex h-full items-start gap-3.5 rounded-2xl border border-[#E6E0D3] bg-white p-4 sm:block sm:p-6">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#062C22] text-sm font-extrabold text-[#E5C170]">
+                    {step.step}
+                  </span>
+                  <div className="min-w-0 sm:mt-4">
+                    <h3 className="text-[15px] font-bold text-[#0F231D] sm:text-base">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#556B63] sm:mt-2 sm:text-sm">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
-        </div>
+          </StaggerContainer>
+        </MotionReveal>
 
         {/* ================================================================
-            HIGHLIGHTS + FAQS
+            HIGHLIGHTS + ANIMATED FAQS
         ================================================================ */}
-        <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="rounded-[24px] border border-[#E6E0D3] bg-white p-7 lg:col-span-5">
+        <MotionReveal className="mt-14 grid grid-cols-1 gap-8 sm:mt-20 sm:gap-10 lg:grid-cols-12">
+          <div className="rounded-[20px] border border-[#E6E0D3] bg-white p-5 sm:rounded-[24px] sm:p-7 lg:col-span-5">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               <span>KEY CAPABILITIES</span>
             </div>
-            <h3 className="mt-2 text-2xl font-extrabold text-[#0F231D]">
-              Why Choose NN Group
-            </h3>
+            <h3 className="mt-2 text-2xl font-extrabold text-[#0F231D]">Why Choose NN Group</h3>
             <ul className="mt-5 space-y-3">
               {sector.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2.5 text-sm text-[#2C413A]">
@@ -709,38 +1183,48 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     <span>{faq.question}</span>
                     <ChevronDown
                       className={cn(
-                        "h-4 w-4 shrink-0 text-[#062C22] transition-transform",
+                        "h-4 w-4 shrink-0 text-[#062C22] transition-transform duration-200",
                         openFaq === idx && "rotate-180"
                       )}
                     />
                   </button>
-                  {openFaq === idx && (
-                    <div className="border-t border-[#F0ECE2] px-5 py-4 text-sm leading-relaxed text-[#556B63]">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {openFaq === idx && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-[#F0ECE2] px-5 py-4 text-sm leading-relaxed text-[#556B63]">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </MotionReveal>
 
         {/* ================================================================
             EXPLORE OTHER NN GROUP SECTORS
         ================================================================ */}
-        <div className="mt-20 border-t border-[#E6E0D3] pt-14">
-          <h3 className="text-xl font-extrabold text-[#0F231D]">
+        <MotionReveal className="mt-14 border-t border-[#E6E0D3] pt-10 sm:mt-20 sm:pt-14">
+          <h3 className="text-lg font-extrabold text-[#0F231D] sm:text-xl">
             Explore Other NN Group Sectors
           </h3>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {otherSectors.map((other) => (
               <Link
                 key={other.id}
                 href={`/sectors/${other.slug}`}
-                className="group flex items-center justify-between rounded-2xl border border-[#E6E0D3] bg-white p-5 transition hover:border-[#062C22] hover:shadow-md"
+                className="group flex items-center justify-between rounded-2xl border border-[#E6E0D3] bg-white p-4 transition active:scale-[0.99] hover:-translate-y-0.5 hover:border-[#062C22] hover:shadow-md sm:p-5"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#062C22]/5 text-[#062C22] group-hover:bg-[#062C22] group-hover:text-[#E5C170]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#062C22]/5 text-[#062C22] transition group-hover:bg-[#062C22] group-hover:text-[#E5C170]">
                     <SectorIcon icon={other.icon} className="h-5 w-5" />
                   </div>
                   <div>
@@ -752,116 +1236,127 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               </Link>
             ))}
           </div>
-        </div>
+        </MotionReveal>
       </section>
 
       <CtaBanner settings={cms.settings} defaultSector={sector.title} />
       <Footer settings={cms.settings} />
 
       {/* ================================================================
-          E-COMMERCE SLIDE-OVER ENQUIRY SHORTLIST DRAWER (No prices)
+          E-COMMERCE SLIDE-OVER ENQUIRY SHORTLIST DRAWER
       ================================================================ */}
-      {cartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setCartOpen(false)}
-          />
-          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF9F6] shadow-2xl">
-            <div className="flex items-center justify-between bg-[#062C22] px-6 py-4 text-white">
-              <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-[#E5C170]" />
-                <h3 className="text-base font-bold">Product Shortlist ({cartCount})</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCartOpen(false)}
-                className="rounded-full bg-white/10 p-1.5 hover:bg-white/20"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-5">
-              {cart.length === 0 ? (
-                <div className="py-16 text-center">
-                  <ShoppingBag className="mx-auto h-10 w-10 text-[#C2BCB0]" />
-                  <p className="mt-3 text-sm font-semibold text-[#2C413A]">
-                    Your shortlist is currently empty.
-                  </p>
-                  <p className="mt-1 text-xs text-[#556B63]">
-                    Add products to request regional pricing and availability.
-                  </p>
+      <AnimatePresence>
+        {cartOpen && (
+          <div className="fixed inset-0 z-50 flex justify-end">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setCartOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 320 }}
+              className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF9F6] shadow-2xl"
+            >
+              <div className="flex items-center justify-between bg-[#062C22] px-6 py-4 text-white">
+                <div className="flex items-center gap-2.5">
+                  <ShoppingBag className="h-5 w-5 text-[#E5C170]" />
+                  <h3 className="text-base font-bold">Product Shortlist ({cartCount})</h3>
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  {cart.map(({ product, qty }) => (
-                    <div
-                      key={product.id}
-                      className="flex items-center gap-3.5 rounded-2xl border border-[#E6E0D3] bg-white p-3"
-                    >
-                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F4F2EC]">
-                        <Image
-                          src={product.image}
-                          alt={product.name}
-                          fill
-                          sizes="64px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-bold text-[#0F231D]">{product.name}</p>
-                        <p className="text-xs font-medium text-[#556B63]">{product.category}</p>
-                        <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#DDD7CA] px-2 py-0.5">
-                          <button
-                            type="button"
-                            onClick={() => updateCartQty(product.id, -1)}
-                            className="p-0.5 text-[#062C22]"
-                          >
-                            <Minus className="h-3 w-3" />
-                          </button>
-                          <span className="text-xs font-bold">{qty}</span>
-                          <button
-                            type="button"
-                            onClick={() => updateCartQty(product.id, 1)}
-                            className="p-0.5 text-[#062C22]"
-                          >
-                            <Plus className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {cart.length > 0 && (
-              <div className="border-t border-[#E6E0D3] bg-white p-5">
-                <p className="text-xs text-[#556B63]">
-                  Submit your shortlist to receive tailored regional pricing for your country.
-                </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    const summary = cart
-                      .map((c) => `${c.qty}x ${c.product.name}`)
-                      .join(", ");
-                    setCartOpen(false);
-                    openEnquiry({
-                      sector: "E-Commerce Solutions",
-                      subject: `Product Enquiry: ${summary}`,
-                    });
-                  }}
-                  className="btn-gold mt-3 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold"
+                  onClick={() => setCartOpen(false)}
+                  className="rounded-full bg-white/10 p-1.5 hover:bg-white/20"
                 >
-                  Request Regional Quote <ArrowUpRight className="h-4 w-4" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
-            )}
+
+              <div className="flex-1 overflow-y-auto p-5">
+                {cart.length === 0 ? (
+                  <div className="py-16 text-center">
+                    <ShoppingBag className="mx-auto h-10 w-10 text-[#C2BCB0]" />
+                    <p className="mt-3 text-sm font-semibold text-[#2C413A]">
+                      Your shortlist is currently empty.
+                    </p>
+                    <p className="mt-1 text-xs text-[#556B63]">
+                      Add products to request regional pricing and availability.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {cart.map(({ product, qty }) => (
+                      <div
+                        key={product.id}
+                        className="flex items-center gap-3.5 rounded-2xl border border-[#E6E0D3] bg-white p-3"
+                      >
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F4F2EC]">
+                          <Image
+                            src={product.image}
+                            alt={product.name}
+                            fill
+                            sizes="64px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm font-bold text-[#0F231D]">{product.name}</p>
+                          <p className="text-xs font-medium text-[#556B63]">{product.category}</p>
+                          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#DDD7CA] px-2 py-0.5">
+                            <button
+                              type="button"
+                              onClick={() => updateCartQty(product.id, -1)}
+                              className="p-0.5 text-[#062C22]"
+                            >
+                              <Minus className="h-3 w-3" />
+                            </button>
+                            <span className="text-xs font-bold">{qty}</span>
+                            <button
+                              type="button"
+                              onClick={() => updateCartQty(product.id, 1)}
+                              className="p-0.5 text-[#062C22]"
+                            >
+                              <Plus className="h-3 w-3" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {cart.length > 0 && (
+                <div className="border-t border-[#E6E0D3] bg-white p-5">
+                  <p className="text-xs text-[#556B63]">
+                    Submit your shortlist to receive tailored regional pricing for your country.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const summary = cart
+                        .map((c) => `${c.qty}x ${c.product.name}`)
+                        .join(", ");
+                      setCartOpen(false);
+                      openEnquiry({
+                        sector: "E-Commerce Solutions",
+                        subject: `Product Enquiry: ${summary}`,
+                      });
+                    }}
+                    className="btn-gold mt-3 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold"
+                  >
+                    Request Regional Quote <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
