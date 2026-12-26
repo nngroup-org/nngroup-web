@@ -200,7 +200,7 @@ export function PreIntro() {
                 <span className="text-[#E5C170]/60">·</span>
                 <span className="whitespace-nowrap">Real Estate</span>
                 <span className="text-[#E5C170]/60">·</span>
-                <span className="whitespace-nowrap text-[#F0D28C]">Makkah Hospitality</span>
+                <span className="whitespace-nowrap text-[#F0D28C]">Madinah Tea Service</span>
                 <span className="text-[#E5C170]/60">·</span>
                 <span className="whitespace-nowrap">Construction &amp; Interior</span>
               </p>

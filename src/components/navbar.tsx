@@ -53,9 +53,9 @@ const SECTOR_LINKS = [
     highlight: false,
   },
   {
-    slug: "makkah-hospitality",
-    title: "Makkah Tea & Pilgrim Hospitality",
-    desc: "NN Food Booking · Free tea & meals in Makkah & Madinah",
+    slug: "madinah-tea-service",
+    title: "Madinah Al-Munawwarah Tea Service",
+    desc: "NN Food Booking · Free tea & meals around Masjid an-Nabawi",
     icon: Coffee,
     highlight: true,
   },
@@ -236,7 +236,7 @@ export function Navbar({ phone = "+91 99461 83542" }: NavbarProps) {
                                 </p>
                                 {item.highlight && (
                                   <span className="mt-0.5 inline-flex items-center gap-1 text-[9.5px] font-bold tracking-wider text-[#F0D28C] uppercase">
-                                    <Sparkles className="h-2.5 w-2.5" /> Featured in Makkah
+                                    <Sparkles className="h-2.5 w-2.5" /> Madinah Al-Munawwarah
                                   </span>
                                 )}
                                 <p className="mt-0.5 line-clamp-2 text-xs text-white/65">
@@ -408,7 +408,7 @@ export function Navbar({ phone = "+91 99461 83542" }: NavbarProps) {
                                 <span className="block truncate">{s.title}</span>
                                 {s.highlight && (
                                   <span className="text-[10px] font-bold tracking-wider text-[#F0D28C] uppercase">
-                                    Makkah Highlight
+                                    Madinah Al-Munawwarah
                                   </span>
                                 )}
                               </div>

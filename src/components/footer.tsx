@@ -31,8 +31,8 @@ export function Footer({ settings }: FooterProps) {
               <BrandLogo variant="light" size="lg" />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
                 A multi-sector business group providing integrated solutions across business setup,
-                global travel &amp; tourism, e-commerce, luxury real estate, Makkah pilgrim tea
-                &amp; hospitality, and construction &amp; interior design.
+                global travel &amp; tourism, e-commerce, luxury real estate, Madinah Al-Munawwarah
+                tea service, and construction &amp; interior design.
               </p>
             </div>
 
@@ -135,10 +135,10 @@ export function Footer({ settings }: FooterProps) {
                 </li>
                 <li>
                   <Link
-                    href="/sectors/makkah-hospitality"
+                    href="/sectors/madinah-tea-service"
                     className="font-semibold text-[#F0D28C] transition hover:text-white"
                   >
-                    Makkah Tea &amp; Pilgrim Hospitality
+                    Madinah Al-Munawwarah Tea Service
                   </Link>
                 </li>
                 <li>

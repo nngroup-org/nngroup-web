@@ -17,7 +17,7 @@ const SECTORS = [
   "Travel, Visa & Tourism",
   "E-Commerce Solutions",
   "Real Estate & Properties",
-  "Makkah Tea & Pilgrim Hospitality",
+  "Madinah Al-Munawwarah Tea Service",
   "Construction & Interior Design",
 ];
 
@@ -173,7 +173,7 @@ function EnquiryModalBody({
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about your company setup, visa/travel dates, Makkah tea sponsorship, or construction & interior plans..."
+              placeholder="Tell us about your company setup, visa/travel dates, Madinah tea sponsorship, or construction & interior plans..."
               className="w-full rounded-xl border border-[#DDD7CA] bg-white px-3.5 py-2.5 text-sm text-[#0F231D] outline-none transition focus:border-[#0A3D2F] focus:ring-2 focus:ring-[#0A3D2F]/15"
             />
           </div>

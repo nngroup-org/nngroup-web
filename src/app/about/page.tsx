@@ -30,8 +30,8 @@ export default async function AboutPage() {
     },
     {
       year: "2026",
-      title: "6-Sector Ecosystem: Makkah Hospitality & Design-Build",
-      desc: "Surpassed 5,000+ clients served across 6 core operating sectors — adding Makkah tea & pilgrim charity hospitality (NN Food Booking) and turnkey construction & interior design.",
+      title: "6-Sector Ecosystem: Madinah Tea Service & Design-Build",
+      desc: "Surpassed 5,000+ clients served across 6 core operating sectors — adding Madinah Al-Munawwarah tea service (NN Food Booking) and turnkey construction & interior design.",
     },
   ];
 

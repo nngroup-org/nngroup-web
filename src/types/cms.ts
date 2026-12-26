@@ -3,7 +3,7 @@ export type SectorSlug =
   | "travel-visa"
   | "ecommerce"
   | "real-estate"
-  | "makkah-hospitality"
+  | "madinah-tea-service"
   | "construction-interior";
 
 export interface SiteSettings {

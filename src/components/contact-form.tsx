@@ -139,7 +139,7 @@ export function ContactForm() {
             "Travel, Visa & Tourism",
             "E-Commerce Solutions",
             "Real Estate & Properties",
-            "Makkah Tea & Pilgrim Hospitality",
+            "Madinah Al-Munawwarah Tea Service",
             "Construction & Interior Design",
           ].map((s) => (
             <option key={s} value={s}>

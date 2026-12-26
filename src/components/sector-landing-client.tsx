@@ -135,76 +135,73 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
     return featuredProperties.filter((p) => p.category === propertyFilter);
   }, [featuredProperties, propertyFilter]);
 
-  // Makkah Hospitality Interactive City & Menu Filter
-  const [holyCity, setHolyCity] = useState<"Makkah Al-Mukarramah" | "Madinah Al-Munawwarah">(
-    "Makkah Al-Mukarramah"
-  );
-  const [makkahFilter, setMakkahFilter] = useState<string>("All");
-  const makkahItems = useMemo(
+  // Madinah Al-Munawwarah Tea Service Menu Filter
+  const [teaFilter, setTeaFilter] = useState<string>("All");
+  const madinahItems = useMemo(
     () => [
       {
-        id: "mk-item-1",
+        id: "md-item-1",
         title: "Traditional Milk Tea (Spiced Chai)",
         category: "Tea & Drinks",
         badge: "Most Sponsored",
-        tag: "Served Hot Around Haram",
+        tag: "Served Hot Near Masjid an-Nabawi",
         description:
-          "Steaming cups of rich traditional milk tea infused with cardamom, prepared hygienically and served free to Umrah & Hajj pilgrims.",
+          "Steaming cups of rich traditional milk tea infused with cardamom, prepared hygienically and served free in Madinah Al-Munawwarah.",
         image:
           "https://images.unsplash.com/photo-1762708156343-26472227daeb?auto=format&fit=crop&w=1000&q=85",
       },
       {
-        id: "mk-item-2",
+        id: "md-item-2",
         title: "Freshly Brewed Black Tea",
         category: "Tea & Drinks",
-        badge: "Pilgrim Favorite",
-        tag: "Morning & Evening Serving",
+        badge: "Daily Serving",
+        tag: "Morning & Evening Tea",
         description:
-          "Aromatic traditional black tea brewed fresh in certified local kitchens and distributed warm after prayers around the Holy Mosque.",
+          "Aromatic traditional black tea brewed fresh in certified Madinah kitchens and distributed warm after prayers around Masjid an-Nabawi.",
         image:
           "https://images.unsplash.com/photo-1652428819320-82138fbdb6c3?auto=format&fit=crop&w=1000&q=85",
       },
       {
-        id: "mk-item-3",
+        id: "md-item-3",
         title: "Chilled Fresh Lime Juice",
         category: "Tea & Drinks",
         badge: "Cooling Relief",
-        tag: "Midday Pilgrim Refreshment",
+        tag: "Midday Refreshment",
         description:
-          "Refreshing chilled fresh lime juice served in sealed cups to relieve thirst for pilgrims walking under the Makkah sun.",
+          "Refreshing chilled fresh lime juice served in sealed cups to relieve thirst for visitors and workers around Masjid an-Nabawi.",
         image:
           "https://plus.unsplash.com/premium_photo-1722194069219-16ec49c08625?auto=format&fit=crop&w=1000&q=85",
       },
       {
-        id: "mk-item-4",
+        id: "md-item-4",
         title: "Chicken, Beef & Mutton Biryani + Water",
         category: "Hot Meals",
         badge: "100% Free Charity",
         tag: "Sealed Meal + Drinking Water",
         description:
-          "Freshly cooked fragrant biryani meals paired with bottled drinking water, distributed free to pilgrims, workers, and families in need.",
+          "Freshly cooked fragrant biryani meals paired with bottled drinking water, distributed free to visitors, workers, and families in Madinah.",
         image:
           "https://plus.unsplash.com/premium_photo-1694141252774-c937d97641da?auto=format&fit=crop&w=1000&q=85",
       },
       {
-        id: "mk-item-5",
+        id: "md-item-5",
         title: "Arabic Coffee & Fresh Ajwa Dates",
         category: "Dates & Coffee",
-        badge: "Sunnah Hospitality",
-        tag: "Cardamom Gahwa & Dates",
+        badge: "Madinah Special",
+        tag: "Cardamom Gahwa & Ajwa Dates",
         description:
-          "Traditional Arabian cardamom coffee paired with fresh Madinah Ajwa dates — an honored Sadaqah gesture for pilgrims and families.",
+          "Traditional Arabian cardamom coffee paired with authentic Madinah Ajwa dates — an honored Sadaqah gesture around Masjid an-Nabawi.",
         image:
           "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85",
       },
       {
-        id: "mk-item-6",
-        title: "Full-Day Holy City Sadaqah Drive",
+        id: "md-item-6",
+        title: "Full-Day Madinah Sadaqah Drive",
         category: "Hot Meals",
         badge: "Family Dedication",
-        tag: "Makkah & Madinah Teams",
+        tag: "Madinah Ground Team",
         description:
-          "Complete breakfast, tea, juice, and hot dinner distribution dedicated in the name of parents or loved ones with full WhatsApp video proof.",
+          "Complete breakfast, hot tea, chilled lime juice, and biryani distribution dedicated in the name of parents or loved ones with WhatsApp video proof.",
         image:
           "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=85",
       },
@@ -212,10 +209,10 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
     []
   );
 
-  const filteredMakkahItems = useMemo(() => {
-    if (makkahFilter === "All") return makkahItems;
-    return makkahItems.filter((item) => item.category === makkahFilter);
-  }, [makkahItems, makkahFilter]);
+  const filteredMadinahItems = useMemo(() => {
+    if (teaFilter === "All") return madinahItems;
+    return madinahItems.filter((item) => item.category === teaFilter);
+  }, [madinahItems, teaFilter]);
 
   // Construction & Interior Design Portfolio Filter
   const [buildFilter, setBuildFilter] = useState<string>("All");
@@ -369,7 +366,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               </p>
 
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-                {slug === "makkah-hospitality" ? (
+                {slug === "madinah-tea-service" ? (
                   <>
                     <a
                       href="https://nnfoodbooking.com"
@@ -426,24 +423,73 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               </div>
             </motion.div>
 
-            {/* Right Stats Grid */}
-            <StaggerContainer
-              staggerDelay={0.07}
-              className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:col-span-5"
-            >
-              {sector.stats.map((st) => (
-                <StaggerItem key={st.label}>
-                  <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 backdrop-blur-md sm:p-5">
-                    <p className="text-xl font-extrabold text-[#F0D28C] sm:text-3xl">
-                      {st.value}
-                    </p>
-                    <p className="mt-1 text-[11px] font-medium text-white/75 sm:text-xs">
-                      {st.label}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
+            {/* Right Stats Grid (or Why We Serve & Address Cards for Madinah Tea Service) */}
+            {slug === "madinah-tea-service" ? (
+              <StaggerContainer
+                staggerDelay={0.07}
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5"
+              >
+                {[
+                  {
+                    icon: Heart,
+                    title: "Why We Serve",
+                    text: "Offering a warm cup of tea and fresh meals to comfort visitors, pilgrims, and tireless workers in the blessed city.",
+                  },
+                  {
+                    icon: Sparkles,
+                    title: "In Loved Ones' Name",
+                    text: "Dedicate your Sadaqah in the name of parents, family, or departed loved ones — honored sincerely with every serving.",
+                  },
+                  {
+                    icon: Camera,
+                    title: "100% Free & Verified",
+                    text: "Distributed completely free with real-time photo and video proof sent directly to your WhatsApp.",
+                  },
+                  {
+                    icon: MapPin,
+                    title: "Serving Location",
+                    text: "Around Masjid an-Nabawi, Madinah Al-Munawwarah, Kingdom of Saudi Arabia.",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <StaggerItem key={item.title}>
+                      <div className="h-full rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md sm:p-5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E5C170]/15 text-[#E5C170]">
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <p className="text-sm font-extrabold text-[#F0D28C] sm:text-[15px]">
+                            {item.title}
+                          </p>
+                        </div>
+                        <p className="mt-2.5 text-xs leading-relaxed text-white/80">
+                          {item.text}
+                        </p>
+                      </div>
+                    </StaggerItem>
+                  );
+                })}
+              </StaggerContainer>
+            ) : (
+              <StaggerContainer
+                staggerDelay={0.07}
+                className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:col-span-5"
+              >
+                {sector.stats.map((st) => (
+                  <StaggerItem key={st.label}>
+                    <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 backdrop-blur-md sm:p-5">
+                      <p className="text-xl font-extrabold text-[#F0D28C] sm:text-3xl">
+                        {st.value}
+                      </p>
+                      <p className="mt-1 text-[11px] font-medium text-white/75 sm:text-xs">
+                        {st.label}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            )}
           </div>
         </div>
       </section>
@@ -455,24 +501,24 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
         id="division-showcase"
         className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
       >
-        {/* 1. MAKKAH TEA & PILGRIM HOSPITALITY SHOWCASE */}
-        {slug === "makkah-hospitality" && (
+        {/* 1. MADINAH AL-MUNAWWARAH TEA SERVICE SHOWCASE */}
+        {slug === "madinah-tea-service" && (
           <div className="mb-16">
             {/* Direct NN Food Booking Verification Banner */}
-            <MotionReveal className="mb-10 rounded-[24px] border border-[#E5C170]/50 bg-gradient-to-r from-[#062C22] via-[#093D2F] to-[#062C22] p-6 text-white shadow-xl sm:p-8">
+            <MotionReveal className="mb-10 rounded-[24px] border border-[#E5C170]/50 bg-gradient-to-r from-[#062C22] via-[#093D2F] to-[#062C22] p-5 text-white shadow-xl sm:p-8">
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 rounded-full bg-[#E5C170]/15 px-3 py-1 text-[11px] font-bold tracking-wider text-[#F0D28C] uppercase">
                     <Camera className="h-3.5 w-3.5" /> Verified Photo &amp; Video Proof on WhatsApp
                   </div>
                   <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-                    Sponsor Tea &amp; Meals in the Name of Your Loved Ones
+                    Sponsor Tea &amp; Meals in Madinah Al-Munawwarah
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-white/80">
-                    Choose <strong className="text-[#F0D28C]">{holyCity}</strong> below, select
-                    traditional milk tea, black tea, chilled lime juice, or hot biryani packs, and
-                    receive real-time photo &amp; video verification when our ground team serves
-                    pilgrims around the Holy Mosque.
+                    Sponsor traditional milk tea, black tea, chilled lime juice, or hot biryani
+                    packs in the name of your loved ones — freshly prepared and distributed free
+                    around <strong className="text-[#F0D28C]">Masjid an-Nabawi</strong> with
+                    real-time WhatsApp photo &amp; video verification.
                   </p>
                 </div>
                 <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
@@ -486,7 +532,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                   </a>
                   <a
                     href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
-                      `Assalamu Alaikum NN Group, I want to sponsor Makkah Tea / Meals in ${holyCity}.`
+                      "Assalamu Alaikum NN Group, I want to sponsor Tea / Meals in Madinah Al-Munawwarah."
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -498,65 +544,43 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
               </div>
             </MotionReveal>
 
-            {/* City Toggle + Category Filter Bar */}
+            {/* Category Filter Bar */}
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#B89242] uppercase">
                   <Coffee className="h-3.5 w-3.5" />
-                  <span>MAKKAH &amp; MADINAH SERVING MENU</span>
+                  <span>MADINAH AL-MUNAWWARAH SERVING MENU</span>
                 </div>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F231D]">
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0F231D] sm:text-3xl">
                   Fresh Tea, Refreshments &amp; Charity Meals
                 </h2>
               </div>
 
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                {/* Holy City Switcher */}
-                <div className="inline-flex rounded-full border border-[#DDD7CA] bg-white p-1">
-                  {(["Makkah Al-Mukarramah", "Madinah Al-Munawwarah"] as const).map((city) => (
-                    <button
-                      key={city}
-                      type="button"
-                      onClick={() => setHolyCity(city)}
-                      className={cn(
-                        "rounded-full px-3.5 py-1.5 text-xs font-bold transition",
-                        holyCity === city
-                          ? "bg-[#062C22] text-[#E5C170] shadow-sm"
-                          : "text-[#2C413A] hover:text-[#062C22]"
-                      )}
-                    >
-                      {city.split(" ")[0]}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Category Filter Pills */}
-                <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:pb-0">
-                  {["All", "Tea & Drinks", "Hot Meals", "Dates & Coffee"].map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setMakkahFilter(cat)}
-                      className={cn(
-                        "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
-                        makkahFilter === cat
-                          ? "bg-[#E5C170] text-[#05261D] shadow-sm"
-                          : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
-                      )}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:pb-0">
+                {["All", "Tea & Drinks", "Hot Meals", "Dates & Coffee"].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setTeaFilter(cat)}
+                    className={cn(
+                      "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
+                      teaFilter === cat
+                        ? "bg-[#062C22] text-[#E5C170] shadow-sm"
+                        : "border border-[#DDD7CA] bg-white text-[#2C413A] hover:border-[#062C22]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
             </div>
 
             <motion.div
               layout
-              className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
             >
               <AnimatePresence mode="popLayout">
-                {filteredMakkahItems.map((item) => (
+                {filteredMadinahItems.map((item) => (
                   <motion.div
                     layout
                     key={item.id}
@@ -566,7 +590,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
                     className="nn-card-hover group flex flex-col overflow-hidden rounded-[22px] border border-[#E6E0D3] bg-white shadow-sm"
                   >
-                    <div className="relative h-60 w-full overflow-hidden">
+                    <div className="relative h-56 w-full overflow-hidden sm:h-60">
                       <Image
                         src={item.image}
                         alt={item.title}
@@ -579,11 +603,11 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                         {item.badge}
                       </span>
                       <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1 rounded-full bg-[#05261D]/85 px-3 py-1 text-[11px] font-semibold text-[#F0D28C] backdrop-blur-sm">
-                        <MapPin className="h-3 w-3" /> {holyCity}
+                        <MapPin className="h-3 w-3" /> Madinah Al-Munawwarah
                       </span>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col p-4 sm:p-5">
                       <p className="text-[11px] font-bold tracking-wider text-[#B89242] uppercase">
                         {item.tag}
                       </p>
@@ -597,8 +621,8 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                           type="button"
                           onClick={() =>
                             openEnquiry({
-                              sector: "Makkah Tea & Pilgrim Hospitality",
-                              subject: `${item.title} in ${holyCity}`,
+                              sector: "Madinah Al-Munawwarah Tea Service",
+                              subject: `${item.title} in Madinah Al-Munawwarah`,
                             })
                           }
                           className="btn-gold flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold"
@@ -1097,7 +1121,7 @@ export function SectorLandingClient({ slug, initialData }: SectorLandingClientPr
                     idx === 1 ? "btn-gold" : "btn-emerald"
                   )}
                 >
-                  {slug === "makkah-hospitality" ? "Sponsor / Enquire" : "Request Consultation"}{" "}
+                  {slug === "madinah-tea-service" ? "Sponsor / Enquire" : "Request Consultation"}{" "}
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>

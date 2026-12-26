@@ -24,7 +24,7 @@ export default async function InsightsPage() {
               <span>INSIGHTS &amp; BRIEFINGS</span>
             </div>
             <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:mt-4 sm:text-5xl">
-              Executive Guides on Business, Hospitality, Real Estate &amp; Design.
+              Executive Guides on Business, Real Estate, Tea Service &amp; Design.
             </h1>
             <p className="mt-3 text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
               Actionable market intelligence published directly by NN Group&apos;s regional

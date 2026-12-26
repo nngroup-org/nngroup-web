@@ -5,7 +5,7 @@ import { Providers } from "@/components/providers";
 export const metadata: Metadata = {
   title: "NN Group — Noor Ala Noor Global Trading & Tourism",
   description:
-    "One Partner for Global Growth. End-to-end solutions for business setup, travel, visa, tourism, e-commerce, luxury real estate, Makkah tea & pilgrim hospitality, and construction & interior design across GCC and India.",
+    "One Partner for Global Growth. End-to-end solutions for business setup, travel, visa, tourism, e-commerce, luxury real estate, Madinah Al-Munawwarah tea service, and construction & interior design across GCC and India.",
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",

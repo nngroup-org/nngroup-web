@@ -29,7 +29,7 @@ export default async function ServicesPage() {
             </h1>
             <p className="mt-3 text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
               Select any of our six specialized divisions below to explore dedicated packages,
-              Makkah tea &amp; pilgrim hospitality, construction &amp; interior portfolios, live
+              Madinah Al-Munawwarah tea service, construction &amp; interior portfolios, live
               product catalogs, and advisory desks.
             </p>
           </div>
@@ -41,7 +41,7 @@ export default async function ServicesPage() {
           <div
             key={sector.id}
             className={`nn-card-hover overflow-hidden rounded-[22px] border bg-white shadow-sm sm:rounded-[28px] ${
-              sector.slug === "makkah-hospitality"
+              sector.slug === "madinah-tea-service"
                 ? "border-[#E5C170]/75 ring-1 ring-[#E5C170]/30"
                 : "border-[#E6E0D3]"
             }`}

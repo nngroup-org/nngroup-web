@@ -21,9 +21,12 @@ async function readLocalStore(): Promise<CMSStorePayload> {
   try {
     const raw = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
     const parsed = JSON.parse(raw) as CMSStorePayload;
-    const existingSlugs = new Set((parsed.sectors || []).map((s) => s.slug));
+    const validParsedSectors = (parsed.sectors || []).filter(
+      (s) => (s.slug as string) !== "makkah-hospitality"
+    );
+    const existingSlugs = new Set(validParsedSectors.map((s) => s.slug));
     const missingSectors = seed.sectors.filter((s) => !existingSlugs.has(s.slug));
-    const mergedSectors = [...(parsed.sectors || []), ...missingSectors].sort(
+    const mergedSectors = [...validParsedSectors, ...missingSectors].sort(
       (a, b) => a.display_order - b.display_order
     );
     return { ...seed, ...parsed, sectors: mergedSectors, source: "local-seed" };

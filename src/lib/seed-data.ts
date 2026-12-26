@@ -18,7 +18,7 @@ export const SEED_SETTINGS: SiteSettings = {
   hero_eyebrow: "GLOBAL BUSINESS SOLUTIONS",
   hero_title: "One Partner for Global Growth",
   hero_subtitle:
-    "End-to-end solutions for business setup, travel & visas, e-commerce, luxury real estate, Makkah tea & pilgrim hospitality, and construction & interior design across GCC and India.",
+    "End-to-end solutions for business setup, travel & visas, e-commerce, luxury real estate, Madinah Al-Munawwarah tea service, and construction & interior design across GCC and India.",
   hero_image:
     "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
   hero_primary_cta: "Explore Our Services",
@@ -29,7 +29,7 @@ export const SEED_SETTINGS: SiteSettings = {
   about_title: "We help individuals and businesses set up, expand and succeed globally.",
   about_highlight_word: "succeed",
   about_description:
-    "NN Group (Noor Ala Noor Global Trading & Tourism) is a multi-sector business group providing integrated solutions across business setup, global travel & tourism, e-commerce, luxury real estate, Makkah tea & pilgrim hospitality (NN Food Booking), and turnkey construction & interior design.",
+    "NN Group (Noor Ala Noor Global Trading & Tourism) is a multi-sector business group providing integrated solutions across business setup, global travel & tourism, e-commerce, luxury real estate, Madinah Al-Munawwarah tea service (NN Food Booking), and turnkey construction & interior design.",
   stat_clients: "5,000+",
   stat_clients_label: "Clients Served",
   stat_countries: "6+",
@@ -42,7 +42,7 @@ export const SEED_SETTINGS: SiteSettings = {
     "Serving clients across the GCC, India, Southeast Asia and beyond with dedicated regional desks and licensed partners.",
   cta_title: "Let's Build Your Global Success Story.",
   cta_subtitle:
-    "Get expert guidance for business setup, travel, visa, e-commerce, real estate, Makkah hospitality, or construction & interior design. Our team is ready to help you.",
+    "Get expert guidance for business setup, travel, visa, e-commerce, real estate, Madinah tea service, or construction & interior design. Our team is ready to help you.",
   phone: "+91 99461 83542",
   whatsapp: "+919946183542",
   email: "info@nngroup.com",
@@ -523,75 +523,75 @@ export const SEED_SECTORS: Sector[] = [
     active: true,
   },
   {
-    id: "sec-makkah-hospitality",
-    slug: "makkah-hospitality",
-    title: "Makkah Tea & Pilgrim Hospitality",
-    short_title: "Makkah Tea & Hospitality",
-    eyebrow: "NN FOOD BOOKING · MAKKAH & MADINAH",
-    tagline: "Serving Hot Tea, Refreshments & Charity Meals Around the Holy Mosques",
+    id: "sec-madinah-tea",
+    slug: "madinah-tea-service",
+    title: "Madinah Al-Munawwarah Tea Service",
+    short_title: "Madinah Tea Service",
+    eyebrow: "NN FOOD BOOKING · MADINAH AL-MUNAWWARAH",
+    tagline: "Serving Hot Tea, Refreshments & Charity Meals Around Masjid an-Nabawi",
     description:
-      "Sponsor traditional hot milk tea, black tea, fresh lime juice, Arabic coffee, and hot biryani meals served free to pilgrims in Makkah & Madinah — with real-time WhatsApp proof.",
+      "Sponsor traditional hot milk tea, black tea, fresh lime juice, Arabic coffee, and hot biryani meals served free in Madinah Al-Munawwarah — with real-time WhatsApp proof.",
     hero_description:
-      "Through NN Food Booking, NN Group brings heartfelt charity hospitality to Makkah Al-Mukarramah and Madinah Al-Munawwarah. Sponsor hot tea, chilled lime juice, and freshly prepared meals in the name of your loved ones — distributed free around Masjid al-Haram and Masjid an-Nabawi with verified WhatsApp photo and video updates.",
+      "Through NN Food Booking, NN Group brings dedicated charity tea and meal service to Madinah Al-Munawwarah. Sponsor hot milk tea, black tea, chilled lime juice, and freshly prepared meals in the name of your loved ones — distributed free around Masjid an-Nabawi with verified WhatsApp photo and video updates.",
     image:
-      "https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=85",
     hero_image:
-      "https://images.unsplash.com/photo-1553755088-ef1973c7b4a1?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=85",
     icon: "coffee",
     stats: [
-      { value: "125,400+", label: "Tea & Juice Served" },
-      { value: "48,290+", label: "Meals Distributed" },
-      { value: "100% Free", label: "Charity Guarantee" },
-      { value: "2 Holy Cities", label: "Makkah & Madinah" },
+      { value: "Why We Serve", label: "Warm tea & meals to comfort visitors and workers near Masjid an-Nabawi" },
+      { value: "Loved Ones' Name", label: "Dedicated as Sadaqah for parents, family, or departed loved ones" },
+      { value: "Free & Verified", label: "100% free distribution with real-time WhatsApp photo & video proof" },
+      { value: "Serving Address", label: "Around Masjid an-Nabawi, Madinah Al-Munawwarah, Saudi Arabia" },
     ],
     highlights: [
-      "Daily Hot Milk Tea, Black Tea & Spiced Chai Served Near Masjid al-Haram",
-      "Chilled Fresh Lime Juice, Arabic Coffee & Bottled Water for Pilgrims",
+      "Daily Hot Milk Tea, Black Tea & Spiced Chai Served Near Masjid an-Nabawi",
+      "Chilled Fresh Lime Juice, Arabic Coffee & Bottled Water in Madinah",
       "Freshly Cooked Chicken, Beef & Mutton Biryani Charity Distributions",
       "Personal Intention (Niyyah) Honored in the Name of Parents & Loved Ones",
       "Real-Time Photo & Video Distribution Proof Sent Directly via WhatsApp",
-      "Active On-Ground Kitchen & Serving Teams in Makkah & Madinah",
+      "Active On-Ground Kitchen & Serving Team in Madinah Al-Munawwarah",
     ],
     offerings: [
       {
-        id: "mk-1",
-        title: "Pilgrim Tea & Refreshment Drive",
-        subtitle: "Warm traditional milk tea, black tea & chilled lime juice served around Haram",
+        id: "md-1",
+        title: "Madinah Tea & Refreshment Drive",
+        subtitle: "Warm traditional milk tea, black tea & chilled lime juice served around Masjid an-Nabawi",
         price: "Custom Sponsorship",
         badge: "Most Sponsored",
         features: [
           "Steaming Traditional Milk Tea & Aromatic Black Tea Cups",
-          "Chilled Fresh Lime Juice for Pilgrims in Makkah's Warmth",
-          "Served Hygienically Around Masjid al-Haram & Masjid an-Nabawi",
+          "Chilled Fresh Lime Juice Served Fresh in Madinah Al-Munawwarah",
+          "Distributed Hygienically Around Masjid an-Nabawi",
           "Dedicated in Your Family or Loved One's Name (Niyyah)",
           "Real-Time Photo & Video Proof Delivered on WhatsApp",
         ],
       },
       {
-        id: "mk-2",
+        id: "md-2",
         title: "Blessed Biryani & Meal Sponsorship",
-        subtitle: "Freshly cooked hot meals with drinking water delivered to those in need",
-        price: "Makkah & Madinah",
+        subtitle: "Freshly cooked hot meals with drinking water delivered to those in need in Madinah",
+        price: "Madinah Al-Munawwarah",
         badge: "100% Charity",
         features: [
           "Choice of Chicken, Beef, or Mutton Biryani with Sealed Water",
-          "Prepared Daily by Certified Partner Kitchens in Saudi Arabia",
-          "100% Free Distribution to Umrah & Hajj Pilgrims and Workers",
+          "Prepared Daily by Certified Partner Kitchens in Madinah",
+          "100% Free Distribution to Visitors, Pilgrims & Workers",
           "Digital Dedication Acknowledgement & Prayer Inclusion",
           "Same-Day or Scheduled Distribution with Video Confirmation",
         ],
       },
       {
-        id: "mk-3",
+        id: "md-3",
         title: "Full-Day Sadaqah & Family Tribute",
-        subtitle: "Complete tea, Ajwa dates, Arabic coffee & meal drives for special occasions",
+        subtitle: "Complete tea, Ajwa dates, Arabic coffee & meal drives in Madinah Al-Munawwarah",
         price: "Tailored Drive",
         badge: "Family Tribute",
         features: [
-          "Combined Tea, Arabic Coffee, Fresh Ajwa Dates & Full Meals",
+          "Combined Tea, Arabic Coffee, Fresh Madinah Ajwa Dates & Meals",
           "Optional Charity Livestock Feeding & Distribution Support",
           "Ideal for Friday Sadaqah, Ramadan, Umrah & Memorial Tributes",
-          "Coordinated Across Both Makkah & Madinah Ground Teams",
+          "Coordinated Directly by Our Madinah Al-Munawwarah Ground Team",
           "Dedicated WhatsApp Coordinator & Full Media Documentation",
         ],
       },
@@ -599,9 +599,9 @@ export const SEED_SECTORS: Sector[] = [
     process: [
       {
         step: "01",
-        title: "Select Holy City & Service",
+        title: "Select Tea or Meal Pack",
         description:
-          "Choose Makkah Al-Mukarramah or Madinah Al-Munawwarah and select traditional tea, fresh lime juice, Arabic coffee, or hot biryani meals.",
+          "Choose traditional milk tea, black tea, fresh lime juice, Arabic coffee, Ajwa dates, or hot biryani meals for distribution in Madinah Al-Munawwarah.",
       },
       {
         step: "02",
@@ -613,7 +613,7 @@ export const SEED_SECTORS: Sector[] = [
         step: "03",
         title: "Fresh Prep & Free Serving",
         description:
-          "Our certified Saudi partner kitchens prepare every cup and meal hygienically and serve pilgrims and workers free around the Holy Mosques.",
+          "Our certified Madinah partner kitchens prepare every cup and meal hygienically and serve free around Masjid an-Nabawi.",
       },
       {
         step: "04",
@@ -624,9 +624,9 @@ export const SEED_SECTORS: Sector[] = [
     ],
     faqs: [
       {
-        question: "How do I receive confirmation that my sponsored tea or meals were served in Makkah?",
+        question: "How do I receive confirmation that my sponsored tea or meals were served in Madinah?",
         answer:
-          "Every sponsorship includes real-time photo and video proof captured during preparation and serving around Masjid al-Haram or Masjid an-Nabawi, sent directly to your WhatsApp.",
+          "Every sponsorship includes real-time photo and video proof captured during preparation and serving around Masjid an-Nabawi in Madinah Al-Munawwarah, sent directly to your WhatsApp.",
       },
       {
         question: "Can I sponsor tea or meals in the name of my parents or deceased loved ones?",
@@ -634,9 +634,9 @@ export const SEED_SECTORS: Sector[] = [
           "Yes. You can dedicate your tea, refreshment, or meal sponsorship in the name of living or deceased loved ones, for health, gratitude, or general Sadaqah.",
       },
       {
-        question: "What items are available through NN Group's Makkah hospitality platform?",
+        question: "What items are available through NN Group's Madinah tea service?",
         answer:
-          "Through NN Food Booking (nnfoodbooking.com), you can sponsor traditional milk tea, black tea, chilled fresh lime juice, Arabic coffee with cardamom, fresh Ajwa dates, drinking water, and hot chicken, beef, or mutton biryani meals.",
+          "Through NN Food Booking (nnfoodbooking.com), you can sponsor traditional milk tea, black tea, chilled fresh lime juice, Arabic coffee with cardamom, fresh Madinah Ajwa dates, drinking water, and hot chicken, beef, or mutton biryani meals.",
       },
     ],
     display_order: 5,
@@ -976,12 +976,12 @@ export const SEED_COUNTRIES: CountryMarket[] = [
     code: "SA",
     flag: "🇸🇦",
     region: "GCC",
-    hub_city: "Riyadh, Jeddah, Makkah & Madinah",
+    hub_city: "Riyadh, Jeddah & Madinah",
     description:
-      "Supporting Vision 2030 market entry with MISA foreign investment licenses, corporate travel, Umrah mobility, and daily Makkah & Madinah pilgrim tea & meal hospitality through NN Food Booking.",
+      "Supporting Vision 2030 market entry with MISA foreign investment licenses, corporate travel, Umrah mobility, and daily Madinah Al-Munawwarah tea & meal service through NN Food Booking.",
     services: [
       "MISA Company Formation",
-      "Makkah Tea & Pilgrim Hospitality",
+      "Madinah Al-Munawwarah Tea Service",
       "Saudi Business & Umrah Visas",
       "Commercial Fit-Out & Advisory",
     ],
@@ -1113,10 +1113,10 @@ export const SEED_TESTIMONIALS: Testimonial[] = [
     id: "test-5",
     name: "Haji Muhammed N.",
     role: "Family Sponsor",
-    location: "Kerala & Makkah",
-    sector: "Makkah Hospitality",
+    location: "Kerala & Madinah",
+    sector: "Madinah Tea Service",
     quote:
-      "Sponsoring hot tea and biryani meals for pilgrims in Makkah in my late father's name was deeply moving. We received clear WhatsApp video proof the same day.",
+      "Sponsoring hot tea and biryani meals around Masjid an-Nabawi in Madinah Al-Munawwarah in my late father's name was deeply moving. We received clear WhatsApp video proof the same day.",
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
     rating: 5,
@@ -1202,16 +1202,16 @@ export const SEED_INSIGHTS: InsightArticle[] = [
   },
   {
     id: "ins-5",
-    slug: "makkah-tea-and-pilgrim-hospitality-sadaqah",
-    title: "Serving Hot Tea & Blessed Meals Around Masjid al-Haram Through NN Food Booking",
-    category: "Makkah Hospitality",
+    slug: "madinah-al-munawwarah-tea-service-sadaqah",
+    title: "Serving Hot Tea & Blessed Meals Around Masjid an-Nabawi Through NN Food Booking",
+    category: "Madinah Tea Service",
     excerpt:
-      "How families worldwide sponsor daily traditional milk tea, fresh lime juice, and hot biryani meals for pilgrims in Makkah & Madinah with verified WhatsApp proof.",
+      "How families worldwide sponsor daily traditional milk tea, fresh lime juice, and hot biryani meals in Madinah Al-Munawwarah with verified WhatsApp proof.",
     content:
-      "In the blessed precincts of Makkah Al-Mukarramah and Madinah Al-Munawwarah, a warm cup of spiced tea after Fajr or a chilled lime drink beneath the midday sun brings profound comfort to visiting pilgrims and tireless workers.\n\nThrough NN Food Booking, NN Group coordinates certified Saudi kitchens and dedicated on-ground teams to prepare and serve over 125,400 cups of tea and juice and 48,290+ freshly cooked meals — 100% free to recipients.\n\nEvery sponsorship can be dedicated in the name of parents, deceased loved ones, or personal prayers, with real-time photo and video confirmation delivered directly to the sponsor's WhatsApp.",
+      "In the blessed city of Madinah Al-Munawwarah, a warm cup of spiced tea after Fajr or a chilled lime drink beneath the midday sun brings profound comfort to visitors and workers around Masjid an-Nabawi.\n\nThrough NN Food Booking, NN Group coordinates certified Madinah kitchens and dedicated on-ground teams to prepare and serve fresh traditional milk tea, black tea, chilled lime juice, and freshly cooked biryani meals — 100% free to recipients.\n\nEvery sponsorship can be dedicated in the name of parents, deceased loved ones, or personal prayers, with real-time photo and video confirmation delivered directly to the sponsor's WhatsApp.",
     image:
-      "https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1000&q=85",
-    author: "NN Makkah Hospitality Desk",
+      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=85",
+    author: "NN Madinah Tea Desk",
     read_time: "4 min read",
     published_at: "2026-12-12",
     featured: true,

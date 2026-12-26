@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getCMSData } from "@/lib/cms-store";
 import { SectorLandingClient } from "@/components/sector-landing-client";
 import type { SectorSlug } from "@/types/cms";
@@ -10,7 +10,7 @@ const VALID_SLUGS: SectorSlug[] = [
   "travel-visa",
   "ecommerce",
   "real-estate",
-  "makkah-hospitality",
+  "madinah-tea-service",
   "construction-interior",
 ];
 
@@ -20,6 +20,9 @@ export default async function SectorPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "makkah-hospitality") {
+    redirect("/sectors/madinah-tea-service");
+  }
   if (!VALID_SLUGS.includes(slug as SectorSlug)) {
     notFound();
   }

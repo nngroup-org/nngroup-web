@@ -25,8 +25,8 @@ export default async function ContactPage() {
               Speak Directly With Our Global Advisory Team.
             </h1>
             <p className="mt-3 text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
-              Reach out for company setup, express visas, e-commerce, luxury real estate, Makkah
-              tea &amp; pilgrim hospitality, or construction &amp; interior design across GCC &amp;
+              Reach out for company setup, express visas, e-commerce, luxury real estate, Madinah
+              Al-Munawwarah tea service, or construction &amp; interior design across GCC &amp;
               India.
             </p>
           </div>

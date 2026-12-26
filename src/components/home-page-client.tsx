@@ -343,7 +343,7 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
             className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           >
             {sectors.map((sector) => {
-              const isMakkah = sector.slug === "makkah-hospitality";
+              const isMadinah = sector.slug === "madinah-tea-service";
               return (
                 <StaggerItem key={sector.id}>
                   <Link
@@ -362,9 +362,9 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
                       <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#062C22] text-[#E5C170] shadow-lg transition-transform duration-300 group-hover:scale-105 sm:bottom-3.5 sm:left-3.5 sm:h-11 sm:w-11">
                         <SectorIcon icon={sector.icon} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                       </div>
-                      {isMakkah && (
+                      {isMadinah && (
                         <span className="absolute right-3 top-3 rounded-full bg-[#05261D]/85 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-[#F0D28C] backdrop-blur-md sm:right-3.5 sm:top-3.5 sm:px-3 sm:text-[11px]">
-                          Makkah &amp; Madinah
+                          Madinah Al-Munawwarah
                         </span>
                       )}
                     </div>
@@ -653,7 +653,7 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
                   </h4>
                   <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-white/75 sm:text-sm">
                     Founded with a vision to simplify global entrepreneurship, travel mobility,
-                    digital commerce, luxury real estate, Makkah pilgrim hospitality, and
+                    digital commerce, luxury real estate, Madinah Al-Munawwarah tea service, and
                     construction &amp; interior excellence, NN Group has empowered over 5,000
                     founders and families across GCC &amp; India.
                   </p>
