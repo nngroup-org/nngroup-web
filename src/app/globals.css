@@ -1,29 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-emerald-950: #041E17;
-  --color-emerald-900: #062C22;
-  --color-emerald-800: #0A3D2F;
-  --color-emerald-700: #0F523F;
-  --color-emerald-600: #166B53;
+  --color-obsidian-950: #0F0F0E;
+  --color-obsidian-900: #161514;
+  --color-obsidian-800: #262421;
+  --color-alabaster-50: #FCFAF7;
+  --color-alabaster-100: #F7F4EE;
+  --color-alabaster-200: #EFEAE1;
+  --color-alabaster-300: #E4DDD1;
   --color-gold-300: #F7E4B4;
-  --color-gold-400: #F0D28C;
-  --color-gold-500: #E5C170;
-  --color-gold-600: #CFA54E;
-  --color-ivory-50: #FAF9F6;
-  --color-ivory-100: #F4F2EC;
-  --color-ivory-200: #E8E3D8;
-  --color-ink-900: #0F231D;
-  --color-ink-700: #2C413A;
-  --color-ink-500: #556B63;
+  --color-gold-400: #EBC97E;
+  --color-gold-500: #D8B15E;
+  --color-gold-600: #B88F3C;
+  --color-ink-900: #141413;
+  --color-ink-700: #3D3A35;
+  --color-ink-500: #6B655D;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --background: #F5F3EE;
-  --foreground: #0F231D;
+  --background: #F7F4EE;
+  --foreground: #141413;
 }
 
 html {
@@ -35,31 +34,45 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
-/* Luxury gold button shine */
+/* Primary Obsidian Editorial Pill CTA (New Design) */
+.btn-obsidian {
+  background: #161514;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-obsidian:hover {
+  background: #272522;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(20, 20, 19, 0.45);
+}
+
+/* Warm Gold Secondary / Accent CTA */
 .btn-gold {
   background: linear-gradient(135deg, #F0D38E 0%, #DFB760 100%);
-  color: #062C22;
+  color: #141413;
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-gold:hover {
   filter: brightness(1.04);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px -8px rgba(229, 193, 112, 0.55);
+  box-shadow: 0 10px 26px -8px rgba(216, 177, 94, 0.5);
 }
 
 .btn-emerald {
-  background: linear-gradient(135deg, #0A3D2F 0%, #05251C 100%);
+  background: #161514;
   color: #FFFFFF;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-emerald:hover {
+  background: #272522;
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -8px rgba(6, 44, 34, 0.45);
+  box-shadow: 0 12px 28px -8px rgba(20, 20, 19, 0.4);
 }
 
 /* Subtle animated gold arc flow on Global Network Map */
@@ -76,50 +89,18 @@ body {
   animation: mapDashFlow 3.2s linear infinite;
 }
 
-/* Smooth glass card elevation utility */
-.nn-card-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
-}
-
-@media (hover: hover) {
-  .nn-card-hover:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 24px 48px -20px rgba(6, 44, 34, 0.22);
-  }
-}
-
-/* Hide scrollbars for horizontal mobile filter strips */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-map-flow {
-    animation: none;
-  }
-}
-
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F2EC;
+  background: #F4EFE7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C7C1B4;
+  background: #CEC6B8;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0A3D2F;
+  background: #161514;
 }

@@ -63,7 +63,7 @@ export function PreIntro() {
             y: "-100%",
             transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex h-[100dvh] flex-col items-center justify-center overflow-hidden bg-[#041E17] px-5 text-white select-none"
+          className="fixed inset-0 z-[100] flex h-[100dvh] flex-col items-center justify-center overflow-hidden bg-[#111110] px-5 text-white select-none"
           aria-label="NN Group brand introduction"
         >
           {/* Ambient Champagne-Gold Light Bloom ("Noor" = Light) */}
