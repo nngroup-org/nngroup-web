@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { getAdminSession } from "@/lib/admin-auth";
 import { createEnquiry, updateEnquiryStatus } from "@/lib/cms-store";
 
 const createEnquirySchema = z.object({
@@ -33,6 +34,11 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
+    }
+
     const body = (await request.json()) as {
       id: string;
       status: "new" | "contacted" | "qualified" | "closed";

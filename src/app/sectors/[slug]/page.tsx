@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getCMSData } from "@/lib/cms-store";
 import { SectorLandingClient } from "@/components/sector-landing-client";
+import { MadinahSponsorshipModule } from "@/components/madinah-sponsorship-module";
 import type { SectorSlug } from "@/types/cms";
 
 export const dynamic = "force-dynamic";
@@ -27,5 +28,8 @@ export default async function SectorPage({
     notFound();
   }
   const initialData = await getCMSData();
+  if (slug === "madinah-tea-service") {
+    return <MadinahSponsorshipModule settings={initialData.settings} />;
+  }
   return <SectorLandingClient slug={slug as SectorSlug} initialData={initialData} />;
 }

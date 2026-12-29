@@ -10,6 +10,7 @@ import {
   Briefcase,
   Building2,
   ChevronDown,
+  Coffee,
   Globe,
   Menu,
   Phone,
@@ -22,6 +23,12 @@ import { useEnquiryModal } from "@/components/providers";
 import { cn } from "@/lib/utils";
 
 const DIVISION_LINKS = [
+  {
+    slug: "madinah-tea-service",
+    title: "Tea for Madinah",
+    desc: "Sponsor fresh tea, biryani meals & Ajwa dates in Makkah & Madinah",
+    icon: Coffee,
+  },
   {
     slug: "travel-visa",
     title: "Travel & Hospitality",
@@ -145,7 +152,7 @@ export function Navbar({ phone = "+91 98461 67851", overlay = false }: NavbarPro
                   <div className="rounded-3xl border border-white/15 bg-[#161514]/96 p-3 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
                     <div className="mb-2 flex items-center justify-between px-3 pt-1">
                       <span className="text-[10px] font-bold tracking-[0.18em] text-[#F0D28C] uppercase">
-                        Four Business Divisions
+                        NN Group Businesses &amp; Initiatives
                       </span>
                       <Link
                         href="/services"

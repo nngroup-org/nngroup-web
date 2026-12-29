@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Play,
   X,
 } from "lucide-react";
@@ -73,6 +75,66 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
   const [testimonialPage, setTestimonialPage] = useState(0);
   const [activeMarket, setActiveMarket] = useState<string | null>(null);
 
+  // Auto-advancing + swipeable Hero Image Carousel (Live from Admin CMS!)
+  const heroSlides = useMemo(() => {
+    if (settings.hero_slides && settings.hero_slides.length > 0) {
+      return settings.hero_slides;
+    }
+    return [
+      {
+        src: settings.hero_image,
+        label: "Madinah · Saudi Arabia",
+        alt: "Madinah Al-Munawwarah architectural skyline",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
+        label: "Dubai · United Arab Emirates",
+        alt: "Dubai global business hub skyline",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85",
+        label: "Luxury Real Estate · GCC",
+        alt: "Modern luxury villa and real estate architecture",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1800&q=85",
+        label: "Kuala Lumpur · Malaysia",
+        alt: "Kuala Lumpur skyline — NN Group Head Office",
+      },
+    ];
+  }, [settings.hero_image, settings.hero_slides]);
+
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroDirection, setHeroDirection] = useState(1);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setHeroDirection(1);
+      setHeroIndex((prev) => (prev + 1) % heroSlides.length);
+    }, 4800);
+    return () => window.clearInterval(interval);
+  }, [heroSlides.length]);
+
+  const goToHeroSlide = (nextIdx: number) => {
+    const normalized = (nextIdx + heroSlides.length) % heroSlides.length;
+    setHeroDirection(nextIdx >= heroIndex ? 1 : -1);
+    setHeroIndex(normalized);
+  };
+
+  const handleHeroTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleHeroTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 45) {
+      goToHeroSlide(diff > 0 ? heroIndex + 1 : heroIndex - 1);
+    }
+    touchStartX.current = null;
+  };
+
   const smoothEase = [0.16, 1, 0.3, 1] as const;
 
   const heroContainer = {
@@ -117,75 +179,136 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
       <Navbar phone={settings.phone} overlay />
 
       {/* ================================================================
-          1. RADIANT WARM ALABASTER HERO (Clean Staggered Framer Motion Reveal)
+          1. RADIANT WARM ALABASTER HERO (Auto-Movable & Swipeable Multi-Image Slider)
       ================================================================ */}
-      <section className="relative overflow-hidden bg-[#F7F4EE] pt-24 sm:pt-28 lg:pt-32">
+      <section
+        onTouchStart={handleHeroTouchStart}
+        onTouchEnd={handleHeroTouchEnd}
+        className="relative overflow-hidden bg-[#F7F4EE] pt-24 sm:pt-28 lg:pt-32"
+      >
+        {/* Auto-advancing & swipeable architectural hero imagery */}
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute right-0 top-0 h-full w-full lg:w-[66%]">
-            <Image
-              src={settings.hero_image}
-              alt="NN Group — Global architectural skyline"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover object-center opacity-55 sm:opacity-75 lg:opacity-100"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#F7F4EE]/55 via-[#F7F4EE]/35 to-[#F7F4EE]/95 lg:bg-gradient-to-r lg:from-[#F7F4EE] lg:via-[#F7F4EE]/35 lg:via-38% lg:to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F7F4EE] to-transparent" />
+          <div className="absolute right-0 top-0 h-full w-full overflow-hidden lg:w-[66%]">
+            <AnimatePresence initial={false} mode="popLayout" custom={heroDirection}>
+              <motion.div
+                key={heroSlides[heroIndex].src}
+                custom={heroDirection}
+                initial={{ opacity: 0, x: heroDirection > 0 ? 48 : -48, scale: 1.04 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: heroDirection > 0 ? -36 : 36, scale: 1.01 }}
+                transition={{ duration: 0.9, ease: smoothEase }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={heroSlides[heroIndex].src}
+                  alt={heroSlides[heroIndex].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover object-center opacity-55 sm:opacity-75 lg:opacity-100"
+                />
+              </motion.div>
+            </AnimatePresence>
+            {/* Warm alabaster dissolve so left typography always stays crisp */}
+            <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#F7F4EE]/55 via-[#F7F4EE]/35 to-[#F7F4EE]/95 lg:bg-gradient-to-r lg:from-[#F7F4EE] lg:via-[#F7F4EE]/35 lg:via-38% lg:to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#F7F4EE] to-transparent" />
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8 lg:pb-24 lg:pt-14">
-          <motion.div
-            variants={heroContainer}
-            initial="hidden"
-            animate="show"
-            className="max-w-xl"
-          >
+        <div className="relative z-20 mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8 lg:pb-24 lg:pt-14">
+          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <motion.div
-              variants={heroItem}
-              className="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-[#6B655D] uppercase"
+              variants={heroContainer}
+              initial="hidden"
+              animate="show"
+              className="max-w-xl"
             >
-              <span>{settings.hero_eyebrow}</span>
-              <span className="h-[1px] w-10 bg-[#C7BEB0]" />
+              <motion.div
+                variants={heroItem}
+                className="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-[#6B655D] uppercase"
+              >
+                <span>{settings.hero_eyebrow}</span>
+                <span className="h-[1px] w-10 bg-[#C7BEB0]" />
+              </motion.div>
+
+              <motion.h1
+                variants={heroItem}
+                className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-[#141413] sm:text-5xl lg:text-[58px]"
+              >
+                {settings.hero_title}
+              </motion.h1>
+
+              <motion.p
+                variants={heroItem}
+                className="mt-5 max-w-md text-sm leading-relaxed text-[#5F5A52] sm:text-base"
+              >
+                {settings.hero_subtitle}
+              </motion.p>
+
+              <motion.div
+                variants={heroItem}
+                className="mt-8 flex flex-wrap items-center gap-3.5"
+              >
+                <Link
+                  href="/services"
+                  className="btn-obsidian inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold shadow-md"
+                >
+                  {settings.hero_primary_cta} <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setStoryModalOpen(true)}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#DDD5C7] bg-white/80 px-5 py-3 text-sm font-semibold text-[#141413] backdrop-blur-sm transition hover:border-[#141413]/30 hover:bg-white"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#D4CCC0] bg-white text-[#141413]">
+                    <Play className="ml-0.5 h-3 w-3 fill-current" />
+                  </span>
+                  {settings.hero_secondary_cta}
+                </button>
+              </motion.div>
             </motion.div>
 
-            <motion.h1
-              variants={heroItem}
-              className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-[#141413] sm:text-5xl lg:text-[58px]"
-            >
-              {settings.hero_title}
-            </motion.h1>
-
-            <motion.p
-              variants={heroItem}
-              className="mt-5 max-w-md text-sm leading-relaxed text-[#5F5A52] sm:text-base"
-            >
-              {settings.hero_subtitle}
-            </motion.p>
-
-            <motion.div
-              variants={heroItem}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <Link
-                href="/services"
-                className="btn-obsidian inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold shadow-md"
-              >
-                {settings.hero_primary_cta} <ArrowUpRight className="h-4 w-4" />
-              </Link>
+            {/* Discreet Luxury Hero Slide Controls (Location + Dots + Prev/Next) */}
+            <div className="inline-flex items-center gap-3 self-start rounded-full border border-white/25 bg-[#141413]/75 px-3.5 py-2 text-white shadow-lg backdrop-blur-md lg:self-end">
               <button
                 type="button"
-                onClick={() => setStoryModalOpen(true)}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#DDD5C7] bg-white/80 px-5 py-3 text-sm font-semibold text-[#141413] backdrop-blur-sm transition hover:border-[#141413]/30 hover:bg-white"
+                aria-label="Previous hero image"
+                onClick={() => goToHeroSlide(heroIndex - 1)}
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-white/85 transition hover:bg-[#E5C170] hover:text-[#141413]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#D4CCC0] bg-white text-[#141413]">
-                  <Play className="ml-0.5 h-3 w-3 fill-current" />
-                </span>
-                {settings.hero_secondary_cta}
+                <ChevronLeft className="h-3.5 w-3.5" />
               </button>
-            </motion.div>
-          </motion.div>
+
+              <span className="min-w-[140px] text-center text-[11px] font-semibold tracking-wide text-white/90">
+                {heroSlides[heroIndex].label}
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    aria-label={`View ${slide.label}`}
+                    onClick={() => goToHeroSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === heroIndex
+                        ? "w-5 bg-[#F0D28C]"
+                        : "w-1.5 bg-white/35 hover:bg-white/65"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Next hero image"
+                onClick={() => goToHeroSlide(heroIndex + 1)}
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-white/85 transition hover:bg-[#E5C170] hover:text-[#141413]"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -200,10 +323,13 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
           transition={{ duration: 0.75, ease: smoothEase }}
           className="relative overflow-hidden rounded-[28px] border border-[#E5C170]/25 bg-gradient-to-r from-[#211610] via-[#2C1D15] to-[#231711] text-white shadow-[0_22px_50px_-24px_rgba(33,22,16,0.65)]"
         >
-          {/* Right-side pouring tea jug-to-glass photography blending smoothly into dark espresso */}
+          {/* Right-side pouring tea jug-to-glass photography (Editable from Admin CMS) */}
           <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[64%]">
             <Image
-              src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=1400&q=85"
+              src={
+                settings.tea_image ||
+                "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=1400&q=85"
+              }
               alt="Pouring warm amber tea into a glass — Tea for Madinah"
               fill
               sizes="(max-width: 768px) 100vw, 64vw"
@@ -215,22 +341,22 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
           <div className="relative z-10 px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
             <div className="max-w-md">
               <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] text-[#F0D28C] uppercase">
-                <span>GLOBAL INITIATIVE</span>
+                <span>{settings.tea_eyebrow || "GLOBAL INITIATIVE"}</span>
                 <span className="h-[1px] w-8 bg-[#E5C170]/55" />
               </div>
               <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.02em] text-[#FAF6EF] sm:text-4xl">
-                Tea for Madinah.
+                {settings.tea_title || "Tea for Madinah."}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#E5DBD0] sm:text-[15px]">
-                Contribute towards serving tea in Madinah and be part of a continuous act of
-                kindness.
+                {settings.tea_subtitle ||
+                  "Contribute towards serving tea in Madinah and be part of a continuous act of kindness."}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/sectors/madinah-tea-service"
                   className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold sm:text-sm"
                 >
-                  Donate Tea Now <ArrowUpRight className="h-4 w-4" />
+                  {settings.tea_cta || "Donate Tea Now"} <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>

@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { EnquiryModal } from "@/components/enquiry-modal";
+import { ToastProvider } from "@/components/toast-provider";
 
 interface EnquiryModalContextValue {
   openEnquiry: (options?: { sector?: string; subject?: string }) => void;
@@ -45,15 +46,17 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <EnquiryModalContext.Provider value={{ openEnquiry, closeEnquiry }}>
-        {children}
-        <EnquiryModal
-          open={modalOpen}
-          onClose={closeEnquiry}
-          defaultSector={defaultSector}
-          defaultSubject={defaultSubject}
-        />
-      </EnquiryModalContext.Provider>
+      <ToastProvider>
+        <EnquiryModalContext.Provider value={{ openEnquiry, closeEnquiry }}>
+          {children}
+          <EnquiryModal
+            open={modalOpen}
+            onClose={closeEnquiry}
+            defaultSector={defaultSector}
+            defaultSubject={defaultSubject}
+          />
+        </EnquiryModalContext.Provider>
+      </ToastProvider>
     </QueryClientProvider>
   );
 }

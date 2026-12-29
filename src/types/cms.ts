@@ -6,6 +6,12 @@ export type SectorSlug =
   | "madinah-tea-service"
   | "construction-interior";
 
+export interface HeroSlide {
+  src: string;
+  label: string;
+  alt: string;
+}
+
 export interface SiteSettings {
   id: string;
   brand_name: string;
@@ -15,10 +21,16 @@ export interface SiteSettings {
   hero_title: string;
   hero_subtitle: string;
   hero_image: string;
+  hero_slides?: HeroSlide[];
   hero_primary_cta: string;
   hero_secondary_cta: string;
   hero_badge_value: string;
   hero_badge_label: string;
+  tea_eyebrow?: string;
+  tea_title?: string;
+  tea_subtitle?: string;
+  tea_image?: string;
+  tea_cta?: string;
   about_eyebrow: string;
   about_title: string;
   about_highlight_word: string;
@@ -73,7 +85,7 @@ export interface Sector {
   hero_description: string;
   image: string;
   hero_image: string;
-  icon: "briefcase" | "plane" | "shopping-cart" | "building" | "coffee" | "hardhat";
+  icon: "briefcase" | "plane" | "shopping-cart" | "building" | "coffee" | "hammer" | "hardhat";
   stats: { value: string; label: string }[];
   highlights: string[];
   offerings: SectorOffering[];
@@ -112,6 +124,34 @@ export interface TravelPackage {
   badge?: string;
   inclusions: string[];
   featured: boolean;
+}
+
+export interface RealEstateProperty {
+  id: string;
+  title: string;
+  location: string;
+  category: "Luxury Villas" | "Apartments" | "Off-Plan" | "Commercial";
+  badge: string;
+  yield_label: string;
+  beds: string;
+  baths: string;
+  area: string;
+  image: string;
+  featured: boolean;
+  active: boolean;
+}
+
+export interface MadinahCatalogItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: "Beverages & Tea" | "Biryani Meals" | "Dates & Full-Day";
+  price_inr: number;
+  image: string;
+  badge?: string;
+  presets: number[];
+  active: boolean;
+  display_order: number;
 }
 
 export interface CountryMarket {
@@ -170,6 +210,8 @@ export interface CMSStorePayload {
   sectors: Sector[];
   products: EcommerceProduct[];
   travelPackages: TravelPackage[];
+  properties: RealEstateProperty[];
+  madinahItems: MadinahCatalogItem[];
   countries: CountryMarket[];
   testimonials: Testimonial[];
   insights: InsightArticle[];

@@ -20,38 +20,38 @@ export default async function InsightDetailPage({
   if (!article) notFound();
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE]">
-      <Navbar phone={cms.settings.phone} />
+    <div className="min-h-screen bg-[#F7F4EE] text-[#141413]">
+      <Navbar phone={cms.settings.phone} overlay />
 
-      <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <article className="mx-auto max-w-4xl px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8">
         <Link
           href="/insights"
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#062C22] hover:text-[#0F523F]"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#5F5A52] hover:text-[#141413]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to All Insights
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Impact &amp; Insights
         </Link>
 
         <div className="mt-6">
-          <span className="inline-block rounded-full bg-[#062C22] px-3.5 py-1 text-xs font-bold text-[#E5C170]">
+          <span className="inline-block rounded-full bg-[#161514] px-3.5 py-1 text-xs font-bold text-[#F0D28C]">
             {article.category}
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight text-[#0F231D] sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#141413] sm:text-4xl">
             {article.title}
           </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-semibold text-[#556B63]">
+          <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-semibold text-[#6B655D]">
             <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-[#0F523F]" /> {article.author}
+              <User className="h-3.5 w-3.5 text-[#8C7240]" /> {article.author}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#0F523F]" /> {article.published_at}
+              <Calendar className="h-3.5 w-3.5 text-[#8C7240]" /> {article.published_at}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#0F523F]" /> {article.read_time}
+              <Clock className="h-3.5 w-3.5 text-[#8C7240]" /> {article.read_time}
             </span>
           </div>
         </div>
 
-        <div className="relative mt-8 h-72 w-full overflow-hidden rounded-[24px] sm:h-96">
+        <div className="relative mt-8 h-72 w-full overflow-hidden rounded-[26px] sm:h-96">
           <Image
             src={article.image}
             alt={article.title}
@@ -61,11 +61,11 @@ export default async function InsightDetailPage({
           />
         </div>
 
-        <div className="mt-8 rounded-[24px] border border-[#E6E0D3] bg-white p-7 sm:p-10">
-          <p className="text-lg font-semibold leading-relaxed text-[#0F231D]">
+        <div className="mt-8 rounded-[26px] border border-[#E6DFD3] bg-white p-7 sm:p-10">
+          <p className="text-lg font-semibold leading-relaxed text-[#141413]">
             {article.excerpt}
           </p>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#2C413A]">
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#3D3A35]">
             {article.content.split("\n\n").map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}

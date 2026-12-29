@@ -3,9 +3,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   CMSStorePayload,
+  CountryMarket,
   EcommerceProduct,
   Enquiry,
   InsightArticle,
+  MadinahCatalogItem,
+  RealEstateProperty,
   Sector,
   SiteSettings,
   Testimonial,
@@ -22,19 +25,19 @@ async function fetchCMS(): Promise<CMSStorePayload> {
 
 async function mutateCMS(body: {
   entity: string;
-  action: "upsert" | "delete";
-  payload: unknown;
+  action: "upsert" | "delete" | "sync";
+  payload?: unknown;
 }) {
   const res = await fetch("/api/cms", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || "CMS update failed");
+    throw new Error(data.message || data.error || "CMS update failed");
   }
-  return res.json();
+  return data;
 }
 
 export function useCMSData(initialData?: CMSStorePayload) {
@@ -42,7 +45,15 @@ export function useCMSData(initialData?: CMSStorePayload) {
     queryKey: CMS_QUERY_KEY,
     queryFn: fetchCMS,
     initialData,
-    staleTime: 1000 * 30,
+    staleTime: 1000 * 15,
+  });
+}
+
+export function useSyncSeedToSupabase() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => mutateCMS({ entity: "seed", action: "sync" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
   });
 }
 
@@ -60,6 +71,42 @@ export function useUpsertSector() {
   return useMutation({
     mutationFn: (payload: Sector) =>
       mutateCMS({ entity: "sector", action: "upsert", payload }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
+  });
+}
+
+export function useUpsertMadinahItem() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: MadinahCatalogItem) =>
+      mutateCMS({ entity: "madinahItem", action: "upsert", payload }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
+  });
+}
+
+export function useDeleteMadinahItem() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      mutateCMS({ entity: "madinahItem", action: "delete", payload: { id } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
+  });
+}
+
+export function useUpsertProperty() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: RealEstateProperty) =>
+      mutateCMS({ entity: "property", action: "upsert", payload }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
+  });
+}
+
+export function useDeleteProperty() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      mutateCMS({ entity: "property", action: "delete", payload: { id } }),
     onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
   });
 }
@@ -96,6 +143,15 @@ export function useDeleteTravelPackage() {
   return useMutation({
     mutationFn: (id: string) =>
       mutateCMS({ entity: "travelPackage", action: "delete", payload: { id } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
+  });
+}
+
+export function useUpsertCountry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: CountryMarket) =>
+      mutateCMS({ entity: "country", action: "upsert", payload }),
     onSuccess: () => qc.invalidateQueries({ queryKey: CMS_QUERY_KEY }),
   });
 }

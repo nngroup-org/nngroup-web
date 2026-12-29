@@ -1,12 +1,12 @@
 -- ============================================================================
 -- NN GROUP (NOOR ALA NOOR GLOBAL TRADING & TOURISM)
--- Supabase PostgreSQL Schema & Production Seed
--- Run this in your Supabase SQL Editor to initialize the live CMS database.
+-- Full Production Supabase PostgreSQL Schema (All Modules + CMS)
+-- Run this in your Supabase SQL Editor, then click "Sync Seed Data" in /admin.
 -- ============================================================================
 
 create extension if not exists "pgcrypto";
 
--- 1. SITE SETTINGS (Single row CMS config)
+-- 1. SITE SETTINGS (Homepage Hero, Slides, Tea Banner, KPIs, Contact & Global Copy)
 create table if not exists public.site_settings (
   id text primary key default 'default',
   brand_name text not null,
@@ -16,10 +16,16 @@ create table if not exists public.site_settings (
   hero_title text not null,
   hero_subtitle text not null,
   hero_image text not null,
+  hero_slides jsonb not null default '[]'::jsonb,
   hero_primary_cta text not null,
   hero_secondary_cta text not null,
   hero_badge_value text not null,
   hero_badge_label text not null,
+  tea_eyebrow text default 'GLOBAL INITIATIVE',
+  tea_title text default 'Tea for Madinah.',
+  tea_subtitle text default 'Contribute towards serving tea in Madinah and be part of a continuous act of kindness.',
+  tea_image text default 'https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=1400&q=85',
+  tea_cta text default 'Donate Tea Now',
   about_eyebrow text not null,
   about_title text not null,
   about_highlight_word text not null,
@@ -43,7 +49,15 @@ create table if not exists public.site_settings (
   updated_at timestamptz default now()
 );
 
--- 2. SECTORS (6 Main Business Divisions)
+-- Safely add new columns if site_settings already exists from earlier setup
+alter table public.site_settings add column if not exists hero_slides jsonb not null default '[]'::jsonb;
+alter table public.site_settings add column if not exists tea_eyebrow text default 'GLOBAL INITIATIVE';
+alter table public.site_settings add column if not exists tea_title text default 'Tea for Madinah.';
+alter table public.site_settings add column if not exists tea_subtitle text default 'Contribute towards serving tea in Madinah and be part of a continuous act of kindness.';
+alter table public.site_settings add column if not exists tea_image text default 'https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=1400&q=85';
+alter table public.site_settings add column if not exists tea_cta text default 'Donate Tea Now';
+
+-- 2. SECTORS (6 Core Business Divisions)
 create table if not exists public.sectors (
   id text primary key,
   slug text unique not null,
@@ -66,7 +80,39 @@ create table if not exists public.sectors (
   updated_at timestamptz default now()
 );
 
--- 3. E-COMMERCE PRODUCTS (For E-Commerce Sector Storefront)
+-- 3. TEA FOR MADINAH / CHARITY E-COMMERCE CATALOG
+create table if not exists public.madinah_items (
+  id text primary key,
+  name text not null,
+  subtitle text not null,
+  category text not null default 'Beverages & Tea',
+  price_inr numeric(10,2) not null default 25,
+  image text not null,
+  badge text,
+  presets jsonb not null default '[1, 10, 20, 50, 100]'::jsonb,
+  active boolean not null default true,
+  display_order int not null default 1,
+  created_at timestamptz default now()
+);
+
+-- 4. REAL ESTATE PROPERTIES PORTFOLIO
+create table if not exists public.real_estate_properties (
+  id text primary key,
+  title text not null,
+  location text not null,
+  category text not null default 'Apartments',
+  badge text not null default 'Featured',
+  yield_label text not null default 'Prime Investment',
+  beds text not null default '2 Bed',
+  baths text not null default '2 Bath',
+  area text not null default '1,400 sq.ft',
+  image text not null,
+  featured boolean not null default true,
+  active boolean not null default true,
+  created_at timestamptz default now()
+);
+
+-- 5. E-COMMERCE PRODUCTS (Commerce Marketplace Sector)
 create table if not exists public.ecommerce_products (
   id text primary key,
   name text not null,
@@ -85,7 +131,7 @@ create table if not exists public.ecommerce_products (
   created_at timestamptz default now()
 );
 
--- 4. TRAVEL & VISA PACKAGES (For Travel, Visa & Tourism Sector)
+-- 6. TRAVEL & HOSPITALITY PACKAGES
 create table if not exists public.travel_packages (
   id text primary key,
   title text not null,
@@ -93,7 +139,7 @@ create table if not exists public.travel_packages (
   country text not null,
   category text not null,
   duration text not null,
-  price text not null,
+  price text not null default 'Enquire',
   image text not null,
   badge text,
   inclusions jsonb not null default '[]'::jsonb,
@@ -101,7 +147,7 @@ create table if not exists public.travel_packages (
   created_at timestamptz default now()
 );
 
--- 5. GLOBAL COUNTRIES / MARKETS
+-- 7. GLOBAL COUNTRIES / MARKETS
 create table if not exists public.countries (
   id text primary key,
   name text not null,
@@ -115,7 +161,7 @@ create table if not exists public.countries (
   active boolean not null default true
 );
 
--- 6. TESTIMONIALS / CLIENT STORIES
+-- 8. TESTIMONIALS / CLIENT STORIES
 create table if not exists public.testimonials (
   id text primary key,
   name text not null,
@@ -128,7 +174,7 @@ create table if not exists public.testimonials (
   created_at timestamptz default now()
 );
 
--- 7. INSIGHTS / EDITORIAL ARTICLES
+-- 9. INSIGHTS / IMPACT ARTICLES
 create table if not exists public.insights (
   id text primary key,
   slug text unique not null,
@@ -143,7 +189,7 @@ create table if not exists public.insights (
   featured boolean not null default false
 );
 
--- 8. ENQUIRIES / CRM LEADS
+-- 10. ENQUIRIES & SPONSORSHIP ORDERS CRM
 create table if not exists public.enquiries (
   id text primary key default gen_random_uuid()::text,
   full_name text not null,
@@ -157,9 +203,25 @@ create table if not exists public.enquiries (
   created_at timestamptz default now()
 );
 
--- Enable Row Level Security
+-- ============================================================================
+-- TABLE GRANTS (Required by PostgreSQL before RLS policies are evaluated)
+-- RLS policies below strictly enforce that only admin@nngroupglobal.com can write
+-- via authenticated JWT; service_role (SUPABASE_SECRET_KEY) bypasses RLS.
+-- ============================================================================
+grant usage on schema public to anon, authenticated, service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant insert on public.enquiries to anon, authenticated;
+grant insert, update, delete on all tables in schema public to authenticated;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to anon, authenticated, service_role;
+
+-- ============================================================================
+-- ROW LEVEL SECURITY (RLS)
+-- ============================================================================
 alter table public.site_settings enable row level security;
 alter table public.sectors enable row level security;
+alter table public.madinah_items enable row level security;
+alter table public.real_estate_properties enable row level security;
 alter table public.ecommerce_products enable row level security;
 alter table public.travel_packages enable row level security;
 alter table public.countries enable row level security;
@@ -167,14 +229,97 @@ alter table public.testimonials enable row level security;
 alter table public.insights enable row level security;
 alter table public.enquiries enable row level security;
 
--- Public read policies for storefront content
-create policy "Public read site_settings" on public.site_settings for select using (true);
-create policy "Public read sectors" on public.sectors for select using (true);
-create policy "Public read ecommerce_products" on public.ecommerce_products for select using (true);
-create policy "Public read travel_packages" on public.travel_packages for select using (true);
-create policy "Public read countries" on public.countries for select using (true);
-create policy "Public read testimonials" on public.testimonials for select using (true);
-create policy "Public read insights" on public.insights for select using (true);
+-- Drop & recreate public read policies idempotently
+do $$
+begin
+  -- site_settings
+  drop policy if exists "Public read site_settings" on public.site_settings;
+  create policy "Public read site_settings" on public.site_settings for select using (true);
 
--- Public insert for enquiries (lead capture)
-create policy "Public insert enquiries" on public.enquiries for insert with check (true);
+  -- sectors
+  drop policy if exists "Public read sectors" on public.sectors;
+  create policy "Public read sectors" on public.sectors for select using (true);
+
+  -- madinah_items
+  drop policy if exists "Public read madinah_items" on public.madinah_items;
+  create policy "Public read madinah_items" on public.madinah_items for select using (true);
+
+  -- real_estate_properties
+  drop policy if exists "Public read real_estate_properties" on public.real_estate_properties;
+  create policy "Public read real_estate_properties" on public.real_estate_properties for select using (true);
+
+  -- ecommerce_products
+  drop policy if exists "Public read ecommerce_products" on public.ecommerce_products;
+  create policy "Public read ecommerce_products" on public.ecommerce_products for select using (true);
+
+  -- travel_packages
+  drop policy if exists "Public read travel_packages" on public.travel_packages;
+  create policy "Public read travel_packages" on public.travel_packages for select using (true);
+
+  -- countries
+  drop policy if exists "Public read countries" on public.countries;
+  create policy "Public read countries" on public.countries for select using (true);
+
+  -- testimonials
+  drop policy if exists "Public read testimonials" on public.testimonials;
+  create policy "Public read testimonials" on public.testimonials for select using (true);
+
+  -- insights
+  drop policy if exists "Public read insights" on public.insights;
+  create policy "Public read insights" on public.insights for select using (true);
+
+  -- enquiries (public insert for lead & order capture)
+  drop policy if exists "Public insert enquiries" on public.enquiries;
+  create policy "Public insert enquiries" on public.enquiries for insert with check (true);
+
+  -- Full admin access for admin@nngroupglobal.com across all 10 CMS tables
+  drop policy if exists "Admin full access site_settings" on public.site_settings;
+  create policy "Admin full access site_settings" on public.site_settings for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access sectors" on public.sectors;
+  create policy "Admin full access sectors" on public.sectors for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access madinah_items" on public.madinah_items;
+  create policy "Admin full access madinah_items" on public.madinah_items for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access real_estate_properties" on public.real_estate_properties;
+  create policy "Admin full access real_estate_properties" on public.real_estate_properties for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access ecommerce_products" on public.ecommerce_products;
+  create policy "Admin full access ecommerce_products" on public.ecommerce_products for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access travel_packages" on public.travel_packages;
+  create policy "Admin full access travel_packages" on public.travel_packages for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access countries" on public.countries;
+  create policy "Admin full access countries" on public.countries for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access testimonials" on public.testimonials;
+  create policy "Admin full access testimonials" on public.testimonials for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access insights" on public.insights;
+  create policy "Admin full access insights" on public.insights for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+
+  drop policy if exists "Admin full access enquiries" on public.enquiries;
+  create policy "Admin full access enquiries" on public.enquiries for all to authenticated
+    using ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com')
+    with check ((auth.jwt() ->> 'email') = 'admin@nngroupglobal.com');
+end $$;

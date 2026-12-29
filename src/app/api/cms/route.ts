@@ -1,13 +1,20 @@
 import { NextResponse } from "next/server";
+import { getAdminSession } from "@/lib/admin-auth";
 import {
   deleteInsight,
+  deleteMadinahItem,
   deleteProduct,
+  deleteProperty,
   deleteTestimonial,
   deleteTravelPackage,
   getCMSData,
+  syncSeedToSupabase,
   updateSettings,
+  upsertCountry,
   upsertInsight,
+  upsertMadinahItem,
   upsertProduct,
+  upsertProperty,
   upsertSector,
   upsertTestimonial,
   upsertTravelPackage,
@@ -27,26 +34,60 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
+    }
+
     const body = await request.json();
     const { entity, action, payload } = body as {
       entity:
         | "settings"
         | "sector"
+        | "madinahItem"
+        | "property"
         | "product"
         | "travelPackage"
+        | "country"
         | "testimonial"
-        | "insight";
-      action: "upsert" | "delete";
-      payload: unknown;
+        | "insight"
+        | "seed";
+      action: "upsert" | "delete" | "sync";
+      payload?: unknown;
     };
 
+    if (entity === "seed" && action === "sync") {
+      const result = await syncSeedToSupabase();
+      return NextResponse.json(result, { status: result.ok ? 200 : 400 });
+    }
+
     if (entity === "settings") {
-      const updated = await updateSettings(payload as Record<string, string>);
+      const updated = await updateSettings(payload as Record<string, unknown>);
       return NextResponse.json({ ok: true, data: updated });
     }
 
     if (entity === "sector" && action === "upsert") {
       const updated = await upsertSector(payload as Parameters<typeof upsertSector>[0]);
+      return NextResponse.json({ ok: true, data: updated });
+    }
+
+    if (entity === "madinahItem") {
+      if (action === "delete") {
+        await deleteMadinahItem((payload as { id: string }).id);
+        return NextResponse.json({ ok: true });
+      }
+      const updated = await upsertMadinahItem(
+        payload as Parameters<typeof upsertMadinahItem>[0]
+      );
+      return NextResponse.json({ ok: true, data: updated });
+    }
+
+    if (entity === "property") {
+      if (action === "delete") {
+        await deleteProperty((payload as { id: string }).id);
+        return NextResponse.json({ ok: true });
+      }
+      const updated = await upsertProperty(payload as Parameters<typeof upsertProperty>[0]);
       return NextResponse.json({ ok: true, data: updated });
     }
 
@@ -67,6 +108,11 @@ export async function POST(request: Request) {
       const updated = await upsertTravelPackage(
         payload as Parameters<typeof upsertTravelPackage>[0]
       );
+      return NextResponse.json({ ok: true, data: updated });
+    }
+
+    if (entity === "country" && action === "upsert") {
+      const updated = await upsertCountry(payload as Parameters<typeof upsertCountry>[0]);
       return NextResponse.json({ ok: true, data: updated });
     }
 
@@ -93,6 +139,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unsupported CMS operation" }, { status: 400 });
   } catch (error) {
     console.error("POST /api/cms failed:", error);
-    return NextResponse.json({ error: "CMS mutation failed" }, { status: 500 });
+    return NextResponse.json(
+      { error: (error as Error)?.message || "CMS mutation failed" },
+      { status: 500 }
+    );
   }
 }

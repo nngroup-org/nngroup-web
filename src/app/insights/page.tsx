@@ -13,36 +13,36 @@ export default async function InsightsPage() {
   const { settings, insights } = cms;
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE]">
-      <Navbar phone={settings.phone} />
+    <div className="min-h-screen bg-[#F7F4EE] text-[#141413]">
+      <Navbar phone={settings.phone} overlay />
 
-      <section className="bg-[#05261D] py-10 text-white sm:py-16 lg:py-20">
+      <section className="border-b border-[#E6DFD3] bg-[#EFEAE1] pt-28 pb-14 sm:pt-32 lg:pt-36 lg:pb-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.2em] text-[#E5C170] uppercase sm:text-[11px] sm:tracking-[0.22em]">
-              <span className="h-[1.5px] w-5 bg-[#E5C170] sm:w-7" />
-              <span>INSIGHTS &amp; BRIEFINGS</span>
+            <div className="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-[#787268] uppercase">
+              <span>IMPACT &amp; INSIGHTS</span>
+              <span className="h-[1px] w-10 bg-[#C7BEB0]" />
             </div>
-            <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:mt-4 sm:text-5xl">
-              Executive Guides on Business, Real Estate, Tea Service &amp; Design.
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-[#141413] sm:text-5xl">
+              Executive Briefings &amp; Global Impact Stories.
             </h1>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-white/80 sm:mt-4 sm:text-base">
-              Actionable market intelligence published directly by NN Group&apos;s regional
-              advisors and managed via our CMS.
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#5F5A52] sm:text-base">
+              Market intelligence, regional guides, and community updates published directly
+              by NN Group&apos;s advisory desks.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
           {insights.map((article) => (
             <Link
               key={article.id}
               href={`/insights/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E6E0D3] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:rounded-[24px]"
+              className="group flex flex-col overflow-hidden rounded-[26px] border border-[#E6DFD3] bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="relative h-48 w-full overflow-hidden sm:h-60">
+              <div className="relative h-64 w-full overflow-hidden">
                 <Image
                   src={article.image}
                   alt={article.title}
@@ -50,13 +50,13 @@ export default async function InsightsPage() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#062C22] px-3.5 py-1 text-xs font-bold text-[#E5C170]">
+                <span className="absolute left-4 top-4 rounded-full bg-[#161514]/90 px-3.5 py-1 text-xs font-bold text-[#F0D28C] backdrop-blur-sm">
                   {article.category}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center gap-4 text-xs font-medium text-[#556B63]">
+                <div className="flex items-center gap-4 text-xs font-medium text-[#787268]">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" /> {article.published_at}
                   </span>
@@ -64,13 +64,13 @@ export default async function InsightsPage() {
                     <Clock className="h-3.5 w-3.5" /> {article.read_time}
                   </span>
                 </div>
-                <h2 className="mt-3 text-xl font-extrabold leading-snug text-[#0F231D] group-hover:text-[#0F523F]">
+                <h2 className="mt-3 text-xl font-extrabold leading-snug text-[#141413] group-hover:text-[#8C7240]">
                   {article.title}
                 </h2>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#556B63]">
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#5F5A52]">
                   {article.excerpt}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#062C22]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#141413]">
                   Read Briefing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
