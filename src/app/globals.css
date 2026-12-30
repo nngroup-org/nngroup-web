@@ -104,3 +104,12 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #161514;
 }
+
+/* Hide native scrollbars on horizontal touch carousels while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

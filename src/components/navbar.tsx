@@ -25,8 +25,9 @@ import { cn } from "@/lib/utils";
 const DIVISION_LINKS = [
   {
     slug: "madinah-tea-service",
-    title: "Tea for Madinah",
-    desc: "Sponsor fresh tea, biryani meals & Ajwa dates in Makkah & Madinah",
+    href: "/food",
+    title: "Food for Makkah & Madinah",
+    desc: "Sponsor fresh biryani meals, tea & Ajwa dates in Makkah & Madinah",
     icon: Coffee,
   },
   {
@@ -167,7 +168,7 @@ export function Navbar({ phone = "+91 98461 67851", overlay = false }: NavbarPro
                         return (
                           <Link
                             key={item.slug}
-                            href={`/sectors/${item.slug}`}
+                            href={"href" in item && item.href ? item.href : `/sectors/${item.slug}`}
                             onClick={() => setBusinessesOpen(false)}
                             className="group flex items-start gap-3 rounded-2xl p-2.5 transition hover:bg-white/10"
                           >
@@ -329,7 +330,7 @@ export function Navbar({ phone = "+91 98461 67851", overlay = false }: NavbarPro
                           return (
                             <Link
                               key={s.slug}
-                              href={`/sectors/${s.slug}`}
+                              href={"href" in s && s.href ? s.href : `/sectors/${s.slug}`}
                               onClick={() => setMobileOpen(false)}
                               className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm font-semibold text-white transition hover:border-[#E5C170]/40 hover:bg-white/10"
                             >

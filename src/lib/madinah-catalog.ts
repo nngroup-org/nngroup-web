@@ -1,4 +1,4 @@
-export type SponsorshipCurrencyCode = "INR" | "AED" | "SAR" | "MYR" | "USD";
+export type SponsorshipCurrencyCode = "SAR";
 
 export interface CurrencyConfig {
   code: SponsorshipCurrencyCode;
@@ -8,22 +8,15 @@ export interface CurrencyConfig {
 }
 
 export const SPONSORSHIP_CURRENCIES: Record<SponsorshipCurrencyCode, CurrencyConfig> = {
-  INR: { code: "INR", symbol: "₹", label: "INR", rateFromInr: 1 },
-  SAR: { code: "SAR", symbol: "SAR ", label: "SAR", rateFromInr: 0.044 },
-  AED: { code: "AED", symbol: "AED ", label: "AED", rateFromInr: 0.043 },
-  MYR: { code: "MYR", symbol: "RM ", label: "MYR", rateFromInr: 0.052 },
-  USD: { code: "USD", symbol: "$", label: "USD", rateFromInr: 0.012 },
+  SAR: { code: "SAR", symbol: "SAR ", label: "Saudi Riyal (SAR)", rateFromInr: 0.044 },
 };
 
 export function formatSponsorshipPrice(
   priceInInr: number,
-  currencyCode: SponsorshipCurrencyCode
+  currencyCode: SponsorshipCurrencyCode = "SAR"
 ): string {
-  const cfg = SPONSORSHIP_CURRENCIES[currencyCode];
+  const cfg = SPONSORSHIP_CURRENCIES[currencyCode] || SPONSORSHIP_CURRENCIES.SAR;
   const converted = priceInInr * cfg.rateFromInr;
-  if (currencyCode === "INR") {
-    return `${cfg.symbol}${Math.round(converted).toLocaleString("en-IN")}`;
-  }
   return `${cfg.symbol}${converted.toFixed(2)}`;
 }
 
@@ -40,40 +33,8 @@ export interface SponsorshipItem {
 
 export const MADINAH_CATALOG: SponsorshipItem[] = [
   {
-    id: "tea-milk",
-    name: "Traditional Milk Tea",
-    subtitle: "Freshly brewed warm chai served to pilgrims & visitors",
-    category: "Beverages & Tea",
-    priceInInr: 25,
-    image:
-      "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=85",
-    badge: "Most Sponsored",
-    presets: [1, 10, 20, 50, 100],
-  },
-  {
-    id: "tea-black",
-    name: "Madinah Black Tea",
-    subtitle: "Aromatic traditional amber black tea with mint & cardamom",
-    category: "Beverages & Tea",
-    priceInInr: 25,
-    image:
-      "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=900&q=85",
-    badge: "Classic",
-    presets: [1, 10, 20, 50, 100],
-  },
-  {
-    id: "fresh-lime",
-    name: "Fresh Lime Juice",
-    subtitle: "Chilled refreshing citrus drink distributed in warm weather",
-    category: "Beverages & Tea",
-    priceInInr: 25,
-    image:
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
-    presets: [1, 10, 20, 50, 100],
-  },
-  {
     id: "chicken-biryani",
-    name: "Chicken Biryani + Water",
+    name: "Chicken Biryani Meal",
     subtitle: "Freshly cooked aromatic biryani meal box with bottled water",
     category: "Biryani Meals",
     priceInInr: 299,
@@ -84,7 +45,7 @@ export const MADINAH_CATALOG: SponsorshipItem[] = [
   },
   {
     id: "beef-biryani",
-    name: "Beef Biryani + Water",
+    name: "Beef Biryani Meal",
     subtitle: "Hearty slow-cooked spiced beef biryani served hot with water",
     category: "Biryani Meals",
     priceInInr: 374,
@@ -93,8 +54,18 @@ export const MADINAH_CATALOG: SponsorshipItem[] = [
     presets: [1, 10, 20, 50, 100],
   },
   {
+    id: "tea-black",
+    name: "Madinah Black Tea",
+    subtitle: "Aromatic traditional amber black tea with mint & cardamom",
+    category: "Beverages & Tea",
+    priceInInr: 25,
+    image: "/images/food-banner-tea.jpg",
+    badge: "Classic",
+    presets: [1, 10, 20, 50, 100],
+  },
+  {
     id: "mutton-biryani",
-    name: "Mutton Biryani + Water",
+    name: "Mutton Biryani Meal",
     subtitle: "Premium tender mutton biryani meal box with bottled water",
     category: "Biryani Meals",
     priceInInr: 424,
@@ -104,15 +75,36 @@ export const MADINAH_CATALOG: SponsorshipItem[] = [
     presets: [1, 10, 20, 50, 100],
   },
   {
+    id: "tea-milk",
+    name: "Traditional Milk Tea",
+    subtitle: "Freshly brewed warm spiced chai served to pilgrims & visitors",
+    category: "Beverages & Tea",
+    priceInInr: 25,
+    image:
+      "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=85",
+    badge: "Most Sponsored",
+    presets: [1, 10, 20, 50, 100],
+  },
+  {
     id: "fresh-ajwa",
     name: "Fresh Madinah Ajwa Dates",
     subtitle: "Blessed Madinah Ajwa dates distributed to fasting & visiting pilgrims",
     category: "Dates & Full-Day",
     priceInInr: 1670,
     image:
-      "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=900&q=85",
     badge: "Madinah Origin",
     presets: [1, 5, 10, 20, 50],
+  },
+  {
+    id: "fresh-lime",
+    name: "Fresh Lime Juice",
+    subtitle: "Chilled refreshing citrus drink distributed in warm weather",
+    category: "Beverages & Tea",
+    priceInInr: 25,
+    image:
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
+    presets: [1, 10, 20, 50, 100],
   },
   {
     id: "one-day-food",

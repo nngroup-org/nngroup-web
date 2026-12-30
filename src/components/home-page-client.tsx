@@ -353,7 +353,7 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/sectors/madinah-tea-service"
+                  href="/food"
                   className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold sm:text-sm"
                 >
                   {settings.tea_cta || "Donate Tea Now"} <ArrowUpRight className="h-4 w-4" />
