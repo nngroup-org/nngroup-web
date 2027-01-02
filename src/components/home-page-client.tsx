@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Play,
+  Star,
   X,
 } from "lucide-react";
 import { useCMSData } from "@/hooks/use-cms";
@@ -163,15 +164,44 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
     )
     .slice(0, 4);
 
-  const visibleTestimonials = (() => {
-    if (testimonials.length <= 3) return testimonials;
-    const start = testimonialPage % testimonials.length;
-    return [
-      testimonials[start],
-      testimonials[(start + 1) % testimonials.length],
-      testimonials[(start + 2) % testimonials.length],
-    ];
-  })();
+  const testimonialCount = testimonials.length;
+  const [testimonialDir, setTestimonialDir] = useState<1 | -1>(1);
+  const [testimonialPaused, setTestimonialPaused] = useState(false);
+  const activeTestimonialIdx =
+    testimonialCount > 0
+      ? ((testimonialPage % testimonialCount) + testimonialCount) % testimonialCount
+      : 0;
+
+  const goNextTestimonial = () => {
+    setTestimonialDir(1);
+    setTestimonialPage((p) => p + 1);
+  };
+
+  const goPrevTestimonial = () => {
+    setTestimonialDir(-1);
+    setTestimonialPage((p) => (p === 0 ? Math.max(testimonialCount - 1, 0) : p - 1));
+  };
+
+  // Gentle auto-swipe every 4.5 seconds (pauses on hover/touch)
+  useEffect(() => {
+    if (testimonialCount < 2 || testimonialPaused) return;
+    const timer = window.setInterval(() => {
+      setTestimonialDir(1);
+      setTestimonialPage((p) => p + 1);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [testimonialCount, testimonialPaused]);
+
+  const prevTestimonial =
+    testimonialCount > 1
+      ? testimonials[(activeTestimonialIdx - 1 + testimonialCount) % testimonialCount]
+      : null;
+  const activeTestimonial =
+    testimonialCount > 0 ? testimonials[activeTestimonialIdx] : null;
+  const nextTestimonial =
+    testimonialCount > 1
+      ? testimonials[(activeTestimonialIdx + 1) % testimonialCount]
+      : null;
 
   return (
     <div className="min-h-screen bg-[#F7F4EE] text-[#141413]">
@@ -561,29 +591,29 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
       </section>
 
       {/* ================================================================
-          6. CLIENT STORIES (Restyled in Warm Alabaster Editorial Palette)
+          6. CLIENT STORIES — Centered Editorial Peek Carousel
       ================================================================ */}
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="flex flex-col justify-between lg:col-span-3">
             <div>
               <p className="text-[11px] font-bold tracking-[0.22em] text-[#787268] uppercase">
                 CLIENT STORIES
               </p>
-              <h2 className="mt-2.5 text-3xl font-extrabold leading-tight tracking-tight text-[#141413]">
+              <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#141413]">
                 Trusted Across Borders.
               </h2>
+              <p className="mt-2.5 hidden text-xs leading-relaxed text-[#6B655D] lg:block">
+                Verified experiences from founders, families, and investors across our global divisions.
+              </p>
             </div>
 
-            <div className="mt-6 flex items-center gap-2.5">
+            {/* Desktop Prev/Next Arrows */}
+            <div className="mt-6 hidden items-center gap-2.5 lg:flex">
               <button
                 type="button"
                 aria-label="Previous stories"
-                onClick={() =>
-                  setTestimonialPage((p) =>
-                    p === 0 ? Math.max(testimonials.length - 1, 0) : p - 1
-                  )
-                }
+                onClick={goPrevTestimonial}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCD4C6] bg-white text-[#141413] transition hover:border-[#141413] hover:bg-[#141413] hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -591,7 +621,7 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
               <button
                 type="button"
                 aria-label="Next stories"
-                onClick={() => setTestimonialPage((p) => p + 1)}
+                onClick={goNextTestimonial}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCD4C6] bg-white text-[#141413] transition hover:border-[#141413] hover:bg-[#141413] hover:text-white"
               >
                 <ArrowRight className="h-4 w-4" />
@@ -599,38 +629,248 @@ export function HomePageClient({ initialData }: { initialData: CMSStorePayload }
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:col-span-9">
-            {visibleTestimonials.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col justify-between rounded-[24px] border border-[#E6DFD3] bg-white p-6 shadow-xs"
-              >
-                <div>
-                  <span className="font-serif text-4xl leading-none text-[#D8B15E]">“</span>
-                  <p className="mt-1 text-sm leading-relaxed text-[#3D3A35]">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
+          {/* Single-Row Centered Carousel with Clearly Visible Left (Prev) & Right (Next) Peek */}
+          <div
+            onMouseEnter={() => setTestimonialPaused(true)}
+            onMouseLeave={() => setTestimonialPaused(false)}
+            onTouchStart={() => setTestimonialPaused(true)}
+            onTouchEnd={() => setTestimonialPaused(false)}
+            className="relative -mx-4 overflow-hidden select-none sm:mx-0 lg:col-span-9"
+          >
+            {/* Subtle edge fade only on larger screens so mobile side cards stay clearly visible */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-12 bg-gradient-to-r from-[#F7F4EE] to-transparent sm:block" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-12 bg-gradient-to-l from-[#F7F4EE] to-transparent sm:block" />
 
-                <div className="mt-6 flex items-center gap-3 border-t border-[#F2ECE3] pt-4">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#EFEAE1]">
-                    <Image
-                      src={item.avatar}
-                      alt={item.name}
-                      fill
-                      sizes="40px"
-                      className="object-cover"
-                    />
-                  </div>
+            <div className="relative flex items-stretch justify-center py-2">
+              {/* Desktop Left Peek Card (Previous) */}
+              {prevTestimonial && (
+                <button
+                  type="button"
+                  aria-label="Show previous client story"
+                  onClick={() =>
+                    setTestimonialPage((p) =>
+                      p === 0 ? Math.max(testimonialCount - 1, 0) : p - 1
+                    )
+                  }
+                  className="hidden shrink-0 -mr-6 w-[44%] scale-[0.9] cursor-pointer flex-col justify-between rounded-[24px] border border-[#E2DACB] bg-[#FCFBF8] p-5 text-left opacity-70 transition duration-300 hover:opacity-90 sm:flex lg:w-[40%]"
+                >
                   <div>
-                    <p className="text-sm font-bold text-[#141413]">{item.name}</p>
-                    <p className="text-xs text-[#6B655D]">
-                      {item.role} — {item.location}
+                    <div className="flex items-center gap-0.5 text-[#C89B3C]">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-3 w-3 fill-current" />
+                      ))}
+                    </div>
+                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[#4A4640]">
+                      {prevTestimonial.quote}
                     </p>
                   </div>
+                  <div className="mt-5 flex items-center gap-2.5 border-t border-[#EFEAE1] pt-3">
+                    <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#EFEAE1]">
+                      <Image
+                        src={prevTestimonial.avatar}
+                        alt={prevTestimonial.name}
+                        fill
+                        sizes="32px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-[#141413]">
+                        {prevTestimonial.name}
+                      </p>
+                      <p className="truncate text-[11px] text-[#6B655D]">
+                        {prevTestimonial.location}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              )}
+
+              {/* Mobile Left Peek Card (Clearly visible ~9% sliver) */}
+              {prevTestimonial && (
+                <button
+                  type="button"
+                  aria-label="Show previous client story"
+                  onClick={() =>
+                    setTestimonialPage((p) =>
+                      p === 0 ? Math.max(testimonialCount - 1, 0) : p - 1
+                    )
+                  }
+                  className="flex shrink-0 -ml-[58%] mr-2.5 w-[66%] scale-[0.92] flex-col justify-between rounded-[22px] border border-[#E2DACB] bg-[#FCFBF8] p-5 text-left opacity-70 shadow-xs transition sm:hidden"
+                >
+                  <p className="line-clamp-3 text-xs leading-relaxed text-[#4A4640]">
+                    {prevTestimonial.quote}
+                  </p>
+                  <p className="mt-4 text-xs font-bold text-[#141413]">
+                    {prevTestimonial.name}
+                  </p>
+                </button>
+              )}
+
+              {/* Center Active Main Card (Interactive Touch & Pointer Drag Swipe) */}
+              {activeTestimonial && (
+                <motion.div
+                  key={activeTestimonial.id}
+                  drag={testimonialCount > 1 ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.28}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -45 || info.velocity.x < -300) {
+                      goNextTestimonial();
+                    } else if (info.offset.x > 45 || info.velocity.x > 300) {
+                      goPrevTestimonial();
+                    }
+                  }}
+                  initial={{
+                    opacity: 0.65,
+                    x: testimonialDir > 0 ? 36 : -36,
+                    scale: 0.96,
+                  }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  transition={{ duration: 0.38, ease: smoothEase }}
+                  className="relative z-10 flex w-[82%] shrink-0 cursor-grab touch-pan-y flex-col justify-between rounded-[24px] border border-[#E2DACB] bg-white p-5 shadow-[0_18px_45px_-22px_rgba(20,20,19,0.22)] active:cursor-grabbing sm:w-[60%] sm:p-7 lg:w-[58%]"
+                >
+                  <div>
+                    {/* Clean Top Row: 5 Gold Stars + Division Badge */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-0.5 text-[#C89B3C]">
+                        {Array.from({ length: activeTestimonial.rating || 5 }).map(
+                          (_, i) => (
+                            <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                          )
+                        )}
+                      </div>
+                      {activeTestimonial.sector && (
+                        <span className="rounded-full border border-[#E6DFD3] bg-[#FAF7F2] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#78684B]">
+                          {activeTestimonial.sector}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Clean Editorial Quote (No duplicate quotes) */}
+                    <p className="mt-4 text-[15px] font-medium leading-[1.65] text-[#1C1B19] sm:text-base">
+                      {activeTestimonial.quote}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-3 border-t border-[#F2ECE3] pt-4">
+                    <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#EFEAE1] ring-2 ring-[#E5C170]/35">
+                      <Image
+                        src={activeTestimonial.avatar}
+                        alt={activeTestimonial.name}
+                        fill
+                        sizes="40px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-extrabold text-[#141413]">
+                        {activeTestimonial.name}
+                      </p>
+                      <p className="truncate text-xs text-[#6B655D]">
+                        {activeTestimonial.role} · {activeTestimonial.location}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Mobile Right Peek Card (Clearly visible ~9% sliver) */}
+              {nextTestimonial && (
+                <button
+                  type="button"
+                  aria-label="Show next client story"
+                  onClick={() => setTestimonialPage((p) => p + 1)}
+                  className="flex shrink-0 ml-2.5 -mr-[58%] w-[66%] scale-[0.92] flex-col justify-between rounded-[22px] border border-[#E2DACB] bg-[#FCFBF8] p-5 text-left opacity-70 shadow-xs transition sm:hidden"
+                >
+                  <p className="line-clamp-3 text-xs leading-relaxed text-[#4A4640]">
+                    {nextTestimonial.quote}
+                  </p>
+                  <p className="mt-4 text-xs font-bold text-[#141413]">
+                    {nextTestimonial.name}
+                  </p>
+                </button>
+              )}
+
+              {/* Desktop Right Peek Card (Next) */}
+              {nextTestimonial && (
+                <button
+                  type="button"
+                  aria-label="Show next client story"
+                  onClick={() => setTestimonialPage((p) => p + 1)}
+                  className="hidden shrink-0 -ml-6 w-[44%] scale-[0.9] cursor-pointer flex-col justify-between rounded-[24px] border border-[#E2DACB] bg-[#FCFBF8] p-5 text-left opacity-70 transition duration-300 hover:opacity-90 sm:flex lg:w-[40%]"
+                >
+                  <div>
+                    <div className="flex items-center gap-0.5 text-[#C89B3C]">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-3 w-3 fill-current" />
+                      ))}
+                    </div>
+                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[#4A4640]">
+                      {nextTestimonial.quote}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex items-center gap-2.5 border-t border-[#EFEAE1] pt-3">
+                    <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#EFEAE1]">
+                      <Image
+                        src={nextTestimonial.avatar}
+                        alt={nextTestimonial.name}
+                        fill
+                        sizes="32px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-[#141413]">
+                        {nextTestimonial.name}
+                      </p>
+                      <p className="truncate text-[11px] text-[#6B655D]">
+                        {nextTestimonial.location}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              )}
+            </div>
+
+            {/* Unified Centered Bottom Controls (Mobile: Arrows + Dots, Desktop: Dots) */}
+            {testimonialCount > 1 && (
+              <div className="mt-5 flex items-center justify-center gap-4 px-4">
+                <button
+                  type="button"
+                  aria-label="Previous story"
+                  onClick={goPrevTestimonial}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD4C6] bg-white text-[#141413] shadow-2xs transition active:scale-95 lg:hidden"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {testimonials.map((t, idx) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      aria-label={`View story ${idx + 1}`}
+                      onClick={() => setTestimonialPage(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === activeTestimonialIdx
+                          ? "w-6 bg-[#141413]"
+                          : "w-1.5 bg-[#D4CCC0] hover:bg-[#A89E8E]"
+                      }`}
+                    />
+                  ))}
                 </div>
+
+                <button
+                  type="button"
+                  aria-label="Next story"
+                  onClick={goNextTestimonial}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD4C6] bg-white text-[#141413] shadow-2xs transition active:scale-95 lg:hidden"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
